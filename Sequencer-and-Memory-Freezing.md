@@ -1,4 +1,4 @@
-The task sequencer allows you to run small operations as a larger task. For example, constantly writing the same value/values to an address/addresses
+Accessible at `File > Open Sequencer`. The task sequencer allows you to run small operations as a larger task. For example, constantly writing the same value/values to an address/addresses
 
 ![image](https://github.com/user-attachments/assets/53ab8358-203d-42d6-a65a-e62dd9ec390f)
 
