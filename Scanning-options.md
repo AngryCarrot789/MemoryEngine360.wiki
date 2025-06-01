@@ -17,7 +17,7 @@ Strings can be decoded in a specific encoding (e.g. UTF16), however, most string
 
 ByteArray is the byte/pattern scanning option (wildcard chars are completely optional!). You enter the bytes to search for in hexadecimal, and for wildcards, just type a single question mark. Each byte/wildcard token is separated by a whitespace. For example: `04 C6 ? CA FE ? ? 02`
 
-## Scan Type (comparison method)
+## Scan Type (will be `Compare Mode` next release)
 Integer and Float types can be compared in a specific way:
 - Equals
 - Not Equals
@@ -26,7 +26,7 @@ Integer and Float types can be compared in a specific way:
 - Greater Than
 - Greater Than Or Equals
 - Between (shows two search query fields instead of 1)
-
+- NotBetween (shows two search query fields instead of 1) (not in latest release yet)
 
 ### Comparison Order
 It is the console's value that is compared to the search query. Say you're searching for 23, the scanning engine is has read a value of 254, and the scan type is `LessThan`, the final comparison `254 < 23`, which equates to false, meaning no scan result is created for 254.
