@@ -6,7 +6,7 @@ Click `File > Connect to console...` or press `CTRL+O`. It will open up a dialog
 
 - XBDM uses the Xbox Debug Monitor's command system. It provides the most features that Memory Engine uses and is well tested, but seems slightly slower than XDevkit when reading values
 
-- XDevkit uses COM objects, implemented by `xbdm.dll` which you get when you install Xbox 360 neighbourhood. At some point this connection type will be removed since it literally just uses xbdm commands under the hood.
+- XDevkit uses COM objects, implemented by `xbdm.dll` which you get when you install Xbox 360 neighbourhood. This connection provides less remote commands but is significantly faster when scanning values. It's slower when running a next scan however.
 
 There's also a debug-only connection type only available when the debugger is attached, which lets you treat a file as a console. If you attempt to write to it, it will enlarge the file to the write address, which is quite bad because if you write an integer to 0xFFFFFFFB, that file will become 4.29 gigs.
 
