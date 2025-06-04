@@ -2,6 +2,9 @@ Accessible at `File > Open Sequencer`. The task sequencer allows you to run smal
 
 ![image](https://github.com/user-attachments/assets/53ab8358-203d-42d6-a65a-e62dd9ec390f)
 
+# Freezing memory
+As the image above shows, it's as simple as adding a Set Memory operation at a specific memory address. Change the data type with the drop down to the right of the value field, then enter a new value. The `ByteArray` data type does not allow wildcards.
+
 # Sequences Panel
 This contains a list of sequences. The Run Count specified how many times to run the sequence when you click the Start button. The default is once. Typing "inf" or any negative number in it will make it run forever.
 
