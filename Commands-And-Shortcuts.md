@@ -81,12 +81,3 @@ This shortcut for example would fire the command `"commands.sequencer.RenameSequ
 Long story short, the shortcut system figures out a list of shortcuts to "activate" based on the current global focus path (which is gets from the `FocusPath` of the currently focused element), and activates all shortcuts until one of them does something (e.g. executes a command).
 
 Keymap.xml contains the shortcuts
-
-# Data Manager
-
-The data manager is used to store local context data in a control, and implement context data inheritance containing the merged context data for all of a control's visual parents and itself.
-
-It has two primary properties: `ContextData`, and `InheritedContextData`. Despite the name, the inherited version does not use Avalonia's built-in property inheritance feature, but instead
-uses my own inheritance implementation by using `ContextDataProperty` changes and the `VisualAncestorChanged` event (which I add/remove reflectively when the `ContextDataProperty` changes,
-and it fires when an object's visual parent changes). By doing this, an event can be fired (`InheritedContextChangedEvent`) for every single child of an element in its visual tree when its
-local context data is changed. The `ContextUsage` class depends on this feature in order to do things like re-query the executability state of a command when a control's full inherited context changes
