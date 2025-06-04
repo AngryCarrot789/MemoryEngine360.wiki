@@ -5,9 +5,11 @@
   + [Remote Commands](Remote-Controls)
   + [Memory Dump](Memory-Dump)
   * Tools
-    + [Modules](Remote-Controls)
+    + [Module Viewer](Module-Viewer)
+    + [Memory Viewer (Hex Editor)](Memory-Viewer)
     + [Task Sequencer (+memory freezing)](Sequencer-and-Memory-Freezing)
 * [API](API)
+  + [Busy Tokens](Busy-Tokens)
   + [Models and Binding](Models-And-Binding)
   + [Plugins](Plugins)
   + [Config Pages](Configuration-Pages)
