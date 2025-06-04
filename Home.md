@@ -1,24 +1,32 @@
-Welcome to the MemoryEngine360 wiki!
+# Welcome to the MemoryEngine360 wiki!
 
 Here you can find in-depth information about how to use this program.
 
 # Quick start
 
-This is a guide on how to get started scanning for values.
-
-## Connect to a console
-Press `CTLR + O` or click `File > Connect to console...`. This will open up a dialog for connecting to a console. Select Xbox 360 (XBDM) and click Connect. 
+Press `CTLR + O` or click `File > Connect to console...`. Select Xbox 360 (XBDM) and click Connect. 
 
 XBDM is the recommended for most things, however XDevkit can run First Scan almost twice as fast, but for some reason, is twice as slow when running Next Scan. So pick wisely!
 
 ![image](https://github.com/user-attachments/assets/93603198-8803-4d15-8974-52b4c7f36756)
 
-If you're scanning values on games like call of duty, you can jump straight to [First Scan](https://github.com/AngryCarrot789/MemoryEngine360/wiki#first-scan). Once you need more advanced searches, keep reading down. `Data Type` and `Compare Mode` are important decisions!
+From there, enter a value in the search query, select your Data Type and click First Scan. There's still lots of options to configure if you need more advanced scans.
 
 ## Configure scanning options
-- Set `Data Type` to the type of value you want to search for. All integer types are signed except for byte which is unsigned.
+Set `Data Type` to the type of value you want to search for. All integer types are signed except for byte which is unsigned.
 
-- When searching for numbers, set the `Compare Mode` to what you want. For example, Equals matches if the console value equals the search query, LessThan matches when the console values is less than the search query, and Between gives a result when the console value is between the two search queries.
+When searching for numbers, set the `Compare Mode` to what you want. For example, Equals matches if the console value equals the search query, LessThan matches when the console values is less than the search query, and Between gives a result when the console value is between the two search queries.
+
+You can specify the string encoding type. The default is ASCII, since most strings will be using that.
+
+
+### Pattern Scanning
+
+The `ByteArray` data type is the pattern scanning type. Wildcard characters are supported using a single '?' character. 
+
+For example, when searching for `FF ? ? C7 ? F2`, you may find the address of `FF A2 00 C7 6B F2`, `FF 4A 10 C7 2F F2`, etc.
+
+You can technically scan for integers or 
 
 ### Additional Options
 
