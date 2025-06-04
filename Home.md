@@ -32,6 +32,10 @@ You can technically scan for integers or
 
 Here you can specify a start address and also how many bytes you want to read. By default, the start is 0x82600000, which is where most games start at, and the length is `0x1000000` or 16MB.
 
+Alignment is the value added to the address after each iteration of scanning a value. E.g. if you search at `0x82600000` and align is 4, the addresses scanned are `0x82600000`, `0x82600004`, `0x82600008`, etc. Typically, fields of a struct are aligned to their size, so you can safely assume Int16 aligns to 2 bytes, Int64 aligns to 8, and so on. This is selected automatically for you, but you can change this value (e.g. packed struct)
+
+> Note: make sure your start address suits the alignment, as in, don't set the start address to something like `0x82600023` if you're searching for an Int32, instead, start searching at `0x82600020`
+
 ![image](https://github.com/user-attachments/assets/045be4bb-27c5-49fe-b79f-945ed674adf6)
 
 On supported consoles, click the little green table button to open a dialog, which lets you select a memory region to scan. Games are usually around the `0x82000000` area.
