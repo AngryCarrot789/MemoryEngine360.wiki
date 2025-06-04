@@ -1,3 +1,44 @@
 Welcome to the MemoryEngine360 wiki!
 
 Here you can find in-depth information about how to use this program.
+
+# Quick start
+
+This is a guide on how to get started scanning for values.
+
+## Connect to a console
+Press `CTLR + O` or click `File > Connect to console...`. This will open up a dialog for connecting to a console. Select Xbox 360 (XBDM) and click Connect. 
+
+XBDM is the recommended for most things, however XDevkit can run First Scan almost twice as fast, but for some reason, is twice as slow when running Next Scan. So pick wisely!
+
+![image](https://github.com/user-attachments/assets/93603198-8803-4d15-8974-52b4c7f36756)
+
+## Configure scanning options
+- Set `Data Type` to the type of value you want to search for. All integer types are signed except for byte which is unsigned.
+
+- When searching for numbers, set the `Compare Mode` to what you want. For example, Equals matches if the console value equals the search query, LessThan matches when the console values is less than the search query, and Between gives a result when the console value is between the two search queries.
+
+### Additional Options
+
+Here you can specify a start address and also how many bytes you want to read. By default, the start is 0x82600000, which is where most games start at, and the length is `0x1000000` or 16MB.
+
+![image](https://github.com/user-attachments/assets/045be4bb-27c5-49fe-b79f-945ed674adf6)
+
+On supported consoles, click the little green table button to open a dialog, which lets you select a memory region to scan. Games are usually around the `0x82000000` area.
+![image](https://github.com/user-attachments/assets/8e9d71c0-a235-49f6-8bdf-c010bda1ef94)
+
+## First Scan
+Once you've configured the search options and you've entered the value (or values, when searching between/not between) into the query(ies), click First Scan. This will search the scanning region in the Additional Options panel for values that match your search options.
+
+You'll see results show up in the left panel.
+
+Since the xbox 360's XBDM connection connects via IP, the read process is very slow compared to Cheat Engine. We can only read data at around 0.8~ MB/s.
+
+## Next Scan
+This reads the values of all your current results and compares them to your search query(ies) again, and removes any that do not match.
+
+## Reset
+This clears all search results, allowing you to run First Scan again.
+
+
+
