@@ -12,7 +12,6 @@
   + [Plugins](Plugins)
   + [Config Pages](Configuration-Pages)
   + [Brushes and Icons](Brushes-And-Icons)
-  + [Commands](Command-Manager)
-  + [Shortcuts](Shortcut-Manager)
+  + [Commands and Shortcuts](Commands-And-Shortcuts)
 
   
