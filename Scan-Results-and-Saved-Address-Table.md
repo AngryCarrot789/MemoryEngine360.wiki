@@ -16,6 +16,8 @@ Double-clicking the cells in the Value column (or pressing CTRL+E with rows sele
 # Saved Addresses
 This is where you can store some scan results temporarily, or even save to/load from a file. To add entries, either select some scan results and click `Add Scan Result(s)`, or do it manually by clicking the green plus icon which will show two dialogs letting you configure a new saved address.
 
+![image](https://github.com/user-attachments/assets/534ce0ca-74f4-45a7-a7b5-e3e305f9e2a4)
+
 Double-click any cell in any column to change the value (address, description, data type or value). You can also right click and select one of the context options to do the same.
 
 Pressing the spacebar on selected rows toggles whether their value will be refreshed periodically (same rate as scan result refreshing)
