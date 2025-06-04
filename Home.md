@@ -13,6 +13,8 @@ XBDM is the recommended for most things, however XDevkit can run First Scan almo
 
 ![image](https://github.com/user-attachments/assets/93603198-8803-4d15-8974-52b4c7f36756)
 
+If you're scanning values on games like call of duty, you can jump straight to [First Scan](https://github.com/AngryCarrot789/MemoryEngine360/wiki#first-scan). Once you need more advanced searches, keep reading down. `Data Type` and `Compare Mode` are important decisions!
+
 ## Configure scanning options
 - Set `Data Type` to the type of value you want to search for. All integer types are signed except for byte which is unsigned.
 
