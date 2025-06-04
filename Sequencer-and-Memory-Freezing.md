@@ -2,6 +2,8 @@ Accessible in the Tools menu. The task sequencer allows you to run small operati
 
 ![image](https://github.com/user-attachments/assets/53ab8358-203d-42d6-a65a-e62dd9ec390f)
 
+> Note, all sequences not using dedicated connections will be stopped when you change connections (CTRL+O)
+
 # Freezing memory
 As the image above shows, it's as simple as adding a Set Memory operation at a specific memory address. Change the data type with the drop down to the right of the value field, then enter a new value. The `ByteArray` data type does not allow wildcards.
 
