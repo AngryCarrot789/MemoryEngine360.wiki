@@ -1,5 +1,5 @@
 # The Module Viewer
-Accessible at `Tools > Show Modules`. This reads all of the modules present on the console and presents them in a GUI.
+Accessible in the Tools menu. This reads all of the modules present on the console and presents them in a GUI.
 
 ![image](https://github.com/user-attachments/assets/154da5b8-7acf-400d-a625-a503dda7655f)
 
