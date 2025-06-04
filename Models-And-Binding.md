@@ -8,6 +8,8 @@ MemEngine360 doesn't really use any particular architecture. The closest would b
 
 The `IBinder` framework, found in the namespace `PFXToolKitUI.Avalonia.Bindings`, aims to massively simplify binding model values to controls, and there's a lot of different binders for different scenarios. 
 
+> When a binder becomes fully attached (as in, a control and model are attached), the first thing it does is update the control.
+
 These are some of the common binders:
 
 ### EventPropertyBinder
