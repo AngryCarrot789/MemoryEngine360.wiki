@@ -13,5 +13,6 @@
   + [Config Pages](Configuration-Pages)
   + [Brushes and Icons](Brushes-And-Icons)
   + [Commands and Shortcuts](Commands-And-Shortcuts)
+  + [Context Menus](Context-Menus)
 
   
