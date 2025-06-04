@@ -9,4 +9,5 @@
     + [Task Sequencer (+memory freezing)](Sequencer-and-Memory-Freezing)
 * [API](API)
   + [Models and Binding](Models-And-Binding)
+  + [Plugins](Plugins)
   
