@@ -15,5 +15,6 @@
   + [Commands and Shortcuts](Commands-And-Shortcuts)
   + [Context Menus](Context-Menus)
   + [Data Manager](Data-Manager)
+  + [Opening Windows](Opening-Windows)
 
   
