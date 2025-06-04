@@ -46,13 +46,15 @@ For numeric data types, you can toggle the `First` or `Prev` buttons on the righ
 
 Say you have some results and you've done a few next scans. Say the First value is 25, Previous value is 450, Current value is 234. Enabling `First` compares `234` to `25`. So if Scan Type was `LessThan`, the comparison would be `234 < 25`, which equates to false, so the scan result gets removed.
 
-# Memory Scanning Options
+# Additional Options (Memory Scanning Options)
 This panel contains the Start/Length fields, as well as alignment, DEBUG PAUSE and scan memory pages.
 - Start is the starting address of the scan
 - Length is the amount of bytes to read. 
 - Align specifies the value to offset the current address being processed for each iteration. Code probably explains it better: `for (addr = start; addr < (start + length); addr += align) // process value at addr`
 - DEBUG PAUSE toggles if the console is frozen during scanning. Freezing the console massively speeds up scan speeds, especially when playing a game.
 - Scan Memory Pages toggles whether to process memory sections that are within the scan range. This can speed up scans if, for example, no actual memory is allocated for 50% of your scan range.
+
+> Note, if the console is already frozen when DEBUG PAUSE is enabled, it will become unfrozen after the scan finishes. Disable DEBUG PAUSE to stop this
 
 # First Scan, Next Scan, Reset
 First scan processes the entire scan range (or all memory sections intersecting it, if Scan Memory Pages is ticked) and searches for values that match your search query(ies).
