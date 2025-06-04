@@ -10,4 +10,9 @@
 * [API](API)
   + [Models and Binding](Models-And-Binding)
   + [Plugins](Plugins)
+  + [Config Pages](Configuration-Pages)
+  + [Brushes and Icons](Brushes-And-Icons)
+  + [Commands](Command-Manager)
+  + [Shortcuts](Shortcut-Manager)
+
   
