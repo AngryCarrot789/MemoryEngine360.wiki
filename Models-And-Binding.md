@@ -6,8 +6,9 @@ MemEngine360 doesn't really use any particular architecture. The closest would b
 
 # Binding helpers
 
-The `IBinder` framework, found in the namespace `PFXToolKitUI.Avalonia.Bindings`, aims to massively simplify binding model values to controls, and there's a lot of different binders for different scenarios.
-Here are some of the common ones
+The `IBinder` framework, found in the namespace `PFXToolKitUI.Avalonia.Bindings`, aims to massively simplify binding model values to controls, and there's a lot of different binders for different scenarios. 
+
+These are some of the common binders:
 
 ### EventPropertyBinder
 The most common binder used, a lightweight version of `AvaloniaPropertyToEventPropertyBinder` that does not listen to avalonia property changes. Uses the same updateControl/updateModel mechanism
@@ -28,3 +29,46 @@ These are special radio button binders used to "assign" an enum value to a radio
 
 ### AvaloniaPropertyToEventPropertyGetSetBinder
 Similar to `AvaloniaPropertyToEventPropertyBinder` but uses getter/setter functions to get/set the model value.
+
+# Examples
+Here are some examples of how to use binders
+## Binding a model's value to a text block's Text property. 
+In this case, since we only want to update the TextBlock from the model, we'd use `EventPropertyBinder`.
+
+A simple way to use a binder is to attach/detach the control in the Loaded/Unloaded methods. Attaching/Detaching the model depends on how you want to associate the model with a control. If it's a standalone control, it might be an AvaloniaProperty, in which case, you'd attach/detach the model in the property change handler.
+
+```
+private readonly IBinder<MyDataModel> displayNameBinder = 
+    new EventPropertyBinder<MyDataModel>(
+        nameof(MyDataModel.DisplayNameChanged), 
+        (b) => ((TextBlock) b.Control).Text = b.Model.DisplayName);`
+
+... define model property here perhaps ...
+
+protected override void OnLoaded(RoutedEventArgs e) {
+    base.OnLoaded(e);
+    this.displayNameBinder.AttachControl(this);
+}
+
+protected override void OnUnloaded(RoutedEventArgs e) {
+    base.OnUnloaded(e);
+    this.displayNameBinder.DetachControl();
+}
+
+protected void OnModelChanged(MyDataModel? oldModel, MyDataModel? newModel) {
+    this.displayNameBinder.SwitchModel(newModel);
+}
+
+```
+
+Or if you don't want to use OnLoaded/OnUnloaded, you can do this instead:
+
+```
+protected void OnModelChanged(MyDataModel? oldModel, MyDataModel? newModel) {
+    if (oldModel != null)
+        this.displayNameBinder.Detach();
+
+    if (newModel != null)
+        this.displayNameBinder.Attach(this, newModel);
+}
+```
