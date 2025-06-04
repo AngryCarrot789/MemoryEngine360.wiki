@@ -1,0 +1,2 @@
+# The MemoryEngine360 and PFXToolKitUI API
+This section describes the API of PFXToolKitUI and therefore MemoryEngine360. PFXToolKitUI is a separate project to MemoryEngine360 that provides a base for Avalonia applications. It's a non-MVVM framework but supplies lots of helper to make binding easier.
