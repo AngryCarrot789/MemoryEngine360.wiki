@@ -2,10 +2,7 @@
 These are the results created when a value on the console matches the search query(ies).
 
 - `Address` is the address the value was found at, 
-- `Value` is initially the first value. When refresh is enabled in the preferences, this value will be updated every so often (which can also be changed)
-![image](https://github.com/user-attachments/assets/651fe690-1c5c-442a-9c9f-adbeea46f465)
-
-  (it should say "updates four times a second", I completely missed that when I changed the default value...)
+- `Value` is initially the first value. When refresh is enabled in the preferences, this value will be updated every so often
 - `Previous Value` is initially the first value. This value changes when you run the Next Scan, and it becomes whatever the `Value` was
 - `First Value` is the value that was read and matched the query(ies) when First Scan was run. This value does not change
 
