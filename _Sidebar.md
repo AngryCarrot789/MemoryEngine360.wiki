@@ -8,6 +8,9 @@
     + [Module Viewer](Module-Viewer)
     + [Memory Viewer (Hex Editor)](Memory-Viewer)
     + [Task Sequencer (+memory freezing)](Sequencer-and-Memory-Freezing)
+  * Preferences/App Settings
+    + [Keymap](App-Settings-Keymap)
+    + [Themes](App-Settings-Themes)
 * [API](API)
   + [Busy Tokens](Busy-Tokens)
   + [Models and Binding](Models-And-Binding)
