@@ -29,3 +29,13 @@ The right side just shows the current status of the sequence and the operation c
 
 # Moving things around
 You can click and drag the grip icon either on the left side of sequence rows or the right side of operation rows.
+
+# Conditions
+Conditions allow a sequence to only run if all conditions are met. For example, say you want to freeze a value but only if another value is within a certain range or equals a certain value (e.g. check boolean is true)
+
+At the bottom of the UI, click Conditions. So far, there's only a memory comparison condition, which you can add by clicking the "Memory Compare" button in the panel header. From there, configure the address to read, the value you want to compare it to, and the compare type. Then, click one of the compare buttons.
+
+> Note, the console value is compared to the specified value. It follows the direction of the operator in the button. So if you select `<`, the condition is met if the value on the console is less than the value you specified.
+
+![image](https://github.com/user-attachments/assets/073fa29a-34dc-4857-b767-ea2c01d920b2)
+
