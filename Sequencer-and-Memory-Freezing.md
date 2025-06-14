@@ -1,9 +1,9 @@
-Accessible in the Tools menu. The task sequencer allows you to run small operations as a larger task. For example, constantly writing the same value/values to an address/addresses
+Accessible in the Tools menu. The task sequencer allows you to run small operations as a larger task. For example, constantly writing the same value/values to an address/addresses to effectively freeze it
 
-![image](https://github.com/user-attachments/assets/53ab8358-203d-42d6-a65a-e62dd9ec390f)
+![image](https://github.com/user-attachments/assets/a01cd396-2dad-4c97-a468-cefa4f9d5d7f)
 
 # Freezing memory
-As the image above shows, it's as simple as adding a Set Memory operation at a specific memory address. Change the data type with the drop down to the right of the value field, then enter a new value. The `ByteArray` data type does not allow wildcards.
+As the image above shows, it's as simple as adding a Set Memory operation at a specific memory address. Change the data type with the drop down to the right of the value field, then enter a new value. The `ByteArray` data type does not allow wildcards (yet).
 
 # Sequences Panel
 This contains a list of sequences. The Run Count specified how many times to run the sequence when you click the Start button. The default is once. Typing "inf" or any negative number in it will make it run forever.
@@ -31,11 +31,13 @@ The right side just shows the current status of the sequence and the operation c
 You can click and drag the grip icon either on the left side of sequence rows or the right side of operation rows.
 
 # Conditions
-Conditions allow a sequence to only run if all conditions are met. For example, say you want to freeze a value but only if another value is within a certain range or equals a certain value (e.g. check boolean is true)
+Conditions allow a sequence to only run if all conditions are met. For example, you want to freeze/change/randomize a value(s) but only if another value (or as many values as you wish) are within a certain range or equal a certain value (e.g. check boolean is true, or player location is within a certain area)
 
-At the bottom of the UI, click Conditions. So far, there's only a memory comparison condition, which you can add by clicking the "Memory Compare" button in the panel header. From there, configure the address to read, the value you want to compare it to, and the compare type. Then, click one of the compare buttons.
+![image](https://github.com/user-attachments/assets/5a4d41cb-9301-4093-91aa-13fae10cd2fa)
 
-> Note, the console value is compared to the specified value. It follows the direction of the operator in the button. So if you select `<`, the condition is met if the value on the console is less than the value you specified.
+> (Black Ops 1) Set the primary ammo to 999 when the player's location is between 500 and 1000. Only tested on split screen.
 
-![image](https://github.com/user-attachments/assets/073fa29a-34dc-4857-b767-ea2c01d920b2)
+So far, only Memory Compare is implemented. Click the button to add a new compare condition. Then configure the address to read, select a value type and enter the value, then finally click one of the compare type buttons. 
+
+The console value is compared to the value you entered, so it follows the direction of the operator in the button. So if you select `<`, the condition is met if the value on the console is less than the value you specified.
 
