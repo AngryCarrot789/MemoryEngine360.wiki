@@ -17,25 +17,25 @@ This shows all of the operations the sequence will run. You can add more via the
 
 The Operation Editor Panel shows one or more panels that let you edit the selected operation in the list above that wouldn't necessarily fit in the actual operation row, such as random triggering.
 
-![image](https://github.com/user-attachments/assets/844c36c3-39d5-43d9-8326-f53914e215ef)
+![image](https://github.com/user-attachments/assets/c23eb0c0-37d3-42c3-8445-006b16acd489)
 
-Below that is the status bar for the selected sequence. The left side is where you can enable a dedicated connection. By using a dedicated connection, the sequence can freely read/write without worrying about corrupting the main engine's connection. Ideally you'd want to use this for long running sequences like memory freezing
+### Status bar
 
-![image](https://github.com/user-attachments/assets/7bd38c86-e0e6-4dd5-9c1c-39f4f08ecb32)
+This is for the selected sequence. The left side is where you manage the dedicated connection for the sequence. By using a dedicated connection, the sequence can freely read/write without worrying about corrupting the main engine's connection. Ideally you'd want to use this for long running sequences that write very often, such as memory freezing
 
-> Note, all sequences not using dedicated connections will be stopped when you change connections (CTRL+O)
+> Note, all sequences not using dedicated connections will be stopped when you disconnect or change the engine's connection (CTRL+O)
 
 The right side just shows the current status of the sequence and the operation currently running.
 
 # Moving things around
-You can click and drag the grip icon either on the left side of sequence rows or the right side of operation rows.
+You can click and drag the grip icon on any sequence, operation or condition. Only 1 item can be dragged at a time, but this is being worked on to support dragging multiple items
 
 # Conditions
 Conditions allow a sequence to only run if all conditions are met. For example, you want to freeze/change/randomize a value(s) but only if another value (or as many values as you wish) are within a certain range or equal a certain value (e.g. check boolean is true, or player location is within a certain area)
 
 ![image](https://github.com/user-attachments/assets/5a4d41cb-9301-4093-91aa-13fae10cd2fa)
 
-> (Black Ops 1) Set the primary ammo to 999 when the player's location is between 500 and 1000. Only tested on split screen.
+> (Black Ops 1) Set the primary ammo to 999 when the player's X position is between 500 and 1000. Only tested on split screen.
 
 So far, only Memory Compare is implemented. Click the button to add a new compare condition. Then configure the address to read, select a value type and enter the value, then finally click one of the compare type buttons. 
 
