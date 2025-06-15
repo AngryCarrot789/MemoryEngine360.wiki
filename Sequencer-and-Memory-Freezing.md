@@ -2,6 +2,8 @@ Accessible in the Tools menu. The task sequencer allows you to run small operati
 
 ![image](https://github.com/user-attachments/assets/a01cd396-2dad-4c97-a468-cefa4f9d5d7f)
 
+> General note for the Value fields, you can add "f" or "d" on the end to try parse as float or double respectively, e.g. `25.4F`. Having a decimal point in the value will try to parse as double if the type is not currently float or double.
+
 # Freezing memory
 As the image above shows, it's as simple as adding a Set Memory operation at a specific memory address. Change the data type with the drop down to the right of the value field, then enter a new value. The `ByteArray` data type does not allow wildcards (yet).
 
@@ -33,11 +35,13 @@ You can click and drag the grip icon on any sequence, operation or condition. On
 # Conditions
 Conditions allow a sequence to only run if all conditions are met. For example, you want to freeze/change/randomize a value(s) but only if another value (or as many values as you wish) are within a certain range or equal a certain value (e.g. check boolean is true, or player location is within a certain area)
 
-![image](https://github.com/user-attachments/assets/5a4d41cb-9301-4093-91aa-13fae10cd2fa)
+![image](https://github.com/user-attachments/assets/49ce8ec5-ce13-448f-b0b8-ca18559fee77)
 
-> (Black Ops 1) Set the primary ammo to 999 when the player's X position is between 500 and 1000. Only tested on split screen.
+>[Black Ops 1] Set the primary ammo to 999 when the player's X position is between 500 and 1000. Only tested on split screen.
 
 So far, only Memory Compare is implemented. Click the button to add a new compare condition. Then configure the address to read, select a value type and enter the value, then finally click one of the compare type buttons. 
 
 The console value is compared to the value you entered, so it follows the direction of the operator in the button. So if you select `<`, the condition is met if the value on the console is less than the value you specified.
+
+The little circle on the left is the Condition Met indicator. When all indicators are lit, the operations can run. Note, it updates at each iteration of the sequence's Run Count, so if the run count is 1, it only updates once and when met stays lit until the sequence stops.
 
