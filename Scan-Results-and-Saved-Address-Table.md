@@ -21,6 +21,13 @@ Pressing the spacebar on selected rows toggles whether their value will be refre
 
 You can also group them into folders by selecting some rows and pressing CTRL+G.
 
+### Absolute/Relative Addressing
+You can make groups/entries use their address as offsets from the parent group instead of being absolute by prefixing the address with '+'.
+
+![image](https://github.com/user-attachments/assets/a2578a78-2173-4257-a5b8-9948863bd38d)
+
+> The Group uses an absolute address here, but the X/Y/Z entries are relative so the offset value is added to the group
+
 ### Saving/Loading
 XML is the best way to save/load saved addresses, since it supports groups, whereas CSV will flatten the hierarchy into a list of rows.
 
