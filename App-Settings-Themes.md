@@ -5,6 +5,8 @@ Theme entries are grouped, to make it easier to find things.
 
 ![image](https://github.com/user-attachments/assets/e05af075-4fc2-4bf2-8d09-e7fa9659be82)
 
+![image](https://github.com/user-attachments/assets/6525c2bb-8e73-4601-a342-56cef1dfb156)
+
 # Theme Keys
 Memory Engine uses Avalonia, which is based on WPF, which uses a resource system where keys map to a value, and in this case, those keys map to colour values (IBrush specifically).
 
