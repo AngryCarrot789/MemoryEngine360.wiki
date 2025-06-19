@@ -17,7 +17,7 @@ Strings can be decoded in a specific encoding (e.g. UTF16), however, most string
 
 ByteArray is the byte/pattern scanning option (wildcard chars are completely optional!). You enter the bytes to search for in hexadecimal, and for wildcards, just type a single question mark. Each byte/wildcard token is separated by a whitespace. For example: `04 C6 ? CA FE ? ? 02`
 
-## Scan Type (will be `Compare Mode` next release)
+## Compare Mode
 Integer and Float types can be compared in a specific way:
 - Equals
 - Not Equals
@@ -26,12 +26,12 @@ Integer and Float types can be compared in a specific way:
 - Greater Than
 - Greater Than Or Equals
 - Between (shows two search query fields instead of 1)
-- NotBetween (shows two search query fields instead of 1) (not in latest release yet)
+- NotBetween (shows two search query fields instead of 1)
 
 ### Comparison Order
-It is the console's value that is compared to the search query. Say you're searching for 23, the scanning engine is has read a value of 254, and the scan type is `LessThan`, the final comparison `254 < 23`, which equates to false, meaning no scan result is created for 254.
+The console's value is the left comparand, and the search query is the right. Say you're searching for 23, and the engine read a value of 254, and the scan type is `LessThan`, the final comparison `254 < 23`, which equates to false, meaning no scan result is created for 254.
 
-If the scan type is `Between`, and your Min/Max query is 40 to 70, and the scanning engine has read a value of 55, the final comparison is `55 >= 40 && 55 <= 70`, which equates to true, so you'll get a scan result.
+If the scan type is `Between` or `NotBetween`, and your Min/Max query is 40 to 70, and the scanning engine has read a value of 55, the final comparison is `55 >= 40 && 55 <= 70`, which equates to true, so you'll get a scan result.
 
 ## Float Truncation
 Floats have post-processing after being read from the console.
@@ -40,6 +40,9 @@ Floats have post-processing after being read from the console.
 - Round to query is the same, except the last decimal number gets rounded (specifically rounded towards even, so 0.5 becomes 1.0, 0.4 becomes 0.0), so the value would end up as `23.457`
 
 More may be added in the future, with extra customisations.
+
+# "Any" (unknown data type)
+This is an experimental search mode that lets you search for all data types at once. Currently, only First Scan is implemented, and Next Scan will not work.
 
 # First/Previous Value
 For numeric data types, you can toggle the `First` or `Prev` buttons on the right side of the search query. These toggle whether to use the First or Previous value (respectfully) as the actual search query. 
