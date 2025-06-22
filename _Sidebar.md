@@ -17,9 +17,9 @@
   + [Plugins](Plugins)
   + [Config Pages](Configuration-Pages)
   + [Brushes and Icons](Brushes-And-Icons)
+  + [Data Manager and Data Keys](Data-Manager)
   + [Commands and Shortcuts](Commands-And-Shortcuts)
   + [Context Menus](Context-Menus)
-  + [Data Manager](Data-Manager)
   * Windows and Dialogs
     + [Opening Windows](Opening-Windows)
     + [Basic User Input dialogs](Basic-User-Input-Dialogs)
