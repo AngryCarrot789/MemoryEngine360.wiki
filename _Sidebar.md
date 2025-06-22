@@ -17,7 +17,7 @@
   + [Plugins](Plugins)
   + [Config Pages](Configuration-Pages)
   + [Brushes and Icons](Brushes-And-Icons)
-  + [Data Manager, Context Data and Data Keys](Data Manager and Control Context Data)
+  + [Data Manager, Context Data and Data Keys](Data-Manager-and-Control-Context-Data)
   + [Commands and Shortcuts](Commands-And-Shortcuts)
   + [Context Menus](Context-Menus)
   * Windows and Dialogs
