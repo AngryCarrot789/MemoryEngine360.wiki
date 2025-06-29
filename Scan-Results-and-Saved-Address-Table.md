@@ -13,21 +13,30 @@ Double-clicking the cells in the Value column (or pressing CTRL+E with rows sele
 # Saved Addresses
 This is where you can store some scan results temporarily, or even save to/load from a file. To add entries, either select some scan results and click `Add Scan Result(s)`, or do it manually by clicking the green plus icon which will show two dialogs letting you configure a new saved address.
 
-![image](https://github.com/user-attachments/assets/534ce0ca-74f4-45a7-a7b5-e3e305f9e2a4)
+![image](https://github.com/user-attachments/assets/096c7fb9-48e4-476b-806e-553d22232f65)
 
-Double-click any cell in any column to change the value (address, description, data type or value). You can also right click and select one of the context options to do the same.
+Shortcuts:
+- `F2 or CTRL+R` - Edit description
+- `CTRL+W` - Edit Address
+- `CTRL+E` - Edit Value
+- `CTRL+T` - Edit Data **T**ype
+- `CTRL+C` - Copy absolute address (for pointer addresses, must be connected to a console for it to work)
 
 Pressing the spacebar on selected rows toggles whether their value will be refreshed periodically (same rate as scan result refreshing)
 
 You can also group them into folders by selecting some rows and pressing CTRL+G.
 
-### Absolute/Relative Addressing
-You can make groups/entries use their address as offsets from the parent group instead of being absolute by prefixing the address with '+'.
+Note, in the context menu for entries, `Copy Address` copies the text in the address column, `Copy Absolute Address` supports resolving pointers.
 
-![image](https://github.com/user-attachments/assets/a2578a78-2173-4257-a5b8-9948863bd38d)
+### Static and Dynamic Addresses
+Static addresses are simple, they're just a fixed address value.
 
-> The Group uses an absolute address here, but the X/Y/Z entries are relative so the offset value is added to the group
+Dynamic or Pointer addresses allow adding offsets to dereferenced pointers in a chain.
+
+For example in the screen shot above, `8201AD74->1758->18C4->144->118->11C`, we dereference 8201AD74, add 1758, then dereference that and add 18C4, ..., Dereference last value and add 11C.
+
+Then the final value will be the pointer containing the useful data, in this example, the X position of an AI player controller in the BO1 single player (switches between woods and bowman on the first mission randomly when you respawn).
 
 ### Saving/Loading
-XML is the best way to save/load saved addresses, since it supports groups, whereas CSV will flatten the hierarchy into a list of rows.
+XML is used to serialize and deserialize saved addresses
 
