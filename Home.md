@@ -4,9 +4,7 @@ Here you can find in-depth information about how to use this program.
 
 # Quick start
 
-Press `CTLR + O` or click `File > Connect to console...`. Select Xbox 360 (XBDM) and click Connect. 
-
-XBDM is the recommended for most things, however XDevkit can run First Scan almost twice as fast, but for some reason, is twice as slow when running Next Scan. So pick wisely!
+Press `CTLR + O` or click `File > Connect to console...`. Select Xbox 360 (XBDM), which is the recommended default connection for XB360, and click Connect. 
 
 ![image](https://github.com/user-attachments/assets/93603198-8803-4d15-8974-52b4c7f36756)
 
