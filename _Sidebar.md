@@ -8,6 +8,7 @@
     + [Module Viewer](Module-Viewer)
     + [Memory Viewer (Hex Editor)](Memory-Viewer)
     + [Task Sequencer (+memory freezing)](Sequencer-and-Memory-Freezing)
+    + [Debugger](Debugger)
   * Preferences/App Settings
     + [Keymap](App-Settings-Keymap)
     + [Themes](App-Settings-Themes)
