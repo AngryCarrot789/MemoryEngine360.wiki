@@ -4,6 +4,11 @@ So far, all context menus use the `AdvancedContextMenu` class. The menu items ha
 
 There's one `AdvancedContextMenu` per registry, to help with performance and memory usage.
 
+Context Menus also support a caption, and header-based separators
+
+![image](https://github.com/user-attachments/assets/9dbbaf0b-d748-47f0-930a-2320a5308eca)
+> The context menu for a saved address entry, with "Modify" and "General" header separators
+
 # Entries
 Context registries contain a list of group objects keyed by name with support for a "weight". This gives some control order the ordering of menu items in case a plugin wants to access known groups and insert their commands into a suitable location. A better API is probably needed.
 
