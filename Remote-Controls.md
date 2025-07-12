@@ -11,4 +11,6 @@ For example, the XBDM connection allows you to
 - Restart console (cold reboot)
 - Shutdown the console
 
-The XBDM connection also lets you send a completely custom command (which is risky since it cannot handle binary responses, so the connection becomes corrupted). This can be done via File > Send Custom Command. It also lets you show a custom notification at File > Test Notification (XBDM).
+The XBDM connection also lets you send a completely custom command. This can be done via File > Send Custom Command. It also lets you show a custom notification at File > Test Notification (XBDM).
+
+Note, responses to some commands may not be fully supported, and so the connection may become corrupted, so use with caution. If it does become corrupted, just press `CTRL+O` to disconnect and then reconnect 
