@@ -24,7 +24,6 @@ or the alternative
 
 # Why?
 It's important to call the windowing system's `Register()` method on all windows you want to open, so that
-they can participate in things like automatic `MainWindow` assignment, tracking the last window to be Activated, 
-and potentially more in the future.
+we can track the last window to be Activated, and potentially more in the future.
 
 The window is automatically unregistered when it is closed. At the moment, hidden behaviour is undefined
