@@ -12,14 +12,14 @@ The `IBinder` framework, found in the namespace `PFXToolKitUI.Avalonia.Bindings`
 
 These are some of the common binders:
 
-### EventPropertyBinder
-The most common binder used, a lightweight version of `AvaloniaPropertyToEventPropertyBinder` that does not listen to avalonia property changes. Uses the same updateControl/updateModel mechanism
+### EventUpdateBinder
+The most common binder used. Listens to a model's event and fires the updateControl callback. Uses the same updateControl/updateModel mechanism
 
-### MultiEventPropertyBinder
-Similar to `EventPropertyBinder` but can listen to multiple events to fire `updateControl`
+### MultiEventUpdateBinder
+Similar to `EventUpdateBinder` but can listen to multiple events
 
 ### AvaloniaPropertyToEventPropertyBinder
-Effectively binds an avalonia property to a CLR property. Uses two `Action<IBinder<TModel>>` called `updateControl` (required) and `updateModel` (optional; maybe you want the control to be read only so it can't change the model)
+Effectively binds an avalonia property to a CLR property. Uses two `Action<IBinder<TModel>>` called `updateControl` (required) and `updateModel` (optional; maybe you want the control to be read only so it can't change the model). When updateModel is not used, consider `EventUpdateBinder` instead
 
 ### TextBoxToEventPropertyBinder and TextBoxToDataParameterBinder
 TextBox specific binders use a `Func<IBinder<TModel>, string>` to get the text from a model, and an async function `Func<IBinder<TModel>, string, Task>` to try and update the model based on the text in the text box, or do something like show the user a dialog containing the problem with the text.
@@ -35,13 +35,13 @@ Similar to `AvaloniaPropertyToEventPropertyBinder` but uses getter/setter functi
 # Examples
 Here are some examples of how to use binders
 ## Binding a model's value to a text block's Text property. 
-In this case, since we only want to update the TextBlock from the model, we'd use `EventPropertyBinder`.
+In this case, since we only want to update the TextBlock from the model, we'd use `EventUpdateBinder`.
 
 A simple way to use a binder is to attach/detach the control in the Loaded/Unloaded methods. Attaching/Detaching the model depends on how you want to associate the model with a control. If it's a standalone control, it might be an AvaloniaProperty, in which case, you'd attach/detach the model in the property change handler.
 
 ```
 private readonly IBinder<MyDataModel> displayNameBinder = 
-    new EventPropertyBinder<MyDataModel>(
+    new EventUpdateBinder<MyDataModel>(
         nameof(MyDataModel.DisplayNameChanged), 
         (b) => ((TextBlock) b.Control).Text = b.Model.DisplayName);`
 
