@@ -1,6 +1,5 @@
 # Models
-MemEngine360 doesn't really use any particular architecture. The closest would be MVC, except the views themselves are controllers. So perhaps the Code-Behind Architecture?
-
+MemEngine360 uses a Code-Behind architecture; like MVC, except the views themselves are controllers.
 - Models contain the properties and fire events when a property changes. When an event fires, it may mean different similar properties change
 - The views add/remove event handlers on the models, and update the appropriate controls.
 
