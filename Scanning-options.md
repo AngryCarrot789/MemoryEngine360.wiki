@@ -31,7 +31,7 @@ Integer and Float types can be compared in a specific way:
 ### Comparison Order
 The console's value is the left comparand, and the search query is the right. Say you're searching for 23, and the engine read a value of 254, and the scan type is `LessThan`, the final comparison `254 < 23`, which equates to false, meaning no scan result is created for 254.
 
-If the scan type is `Between` or `NotBetween`, and your Min/Max query is 40 to 70, and the scanning engine has read a value of 55, the final comparison is `55 >= 40 && 55 <= 70`, which equates to true, so you'll get a scan result.
+If the scan type is `Between`, and your Min/Max query is 40 to 70, and the scanning engine has read a value of 55, the final comparison is `55 >= 40 && 55 <= 70`, which equates to true, so you'll get a scan result.
 
 ## Float Truncation
 Floats have post-processing after being read from the console.
@@ -42,7 +42,7 @@ Floats have post-processing after being read from the console.
 More may be added in the future, with extra customisations.
 
 # "Any" (unknown data type)
-This is an experimental search mode that lets you search for all data types at once. Currently, only First Scan is implemented, and Next Scan will not work.
+This search mode lets you search for all data types at once. The "Unknown" tab allows you to change the order that integers are searched, while float/double/string are fixed. Any data type can be enabled/disabled, if you wish to do so
 
 # First/Previous Value
 For numeric data types, you can toggle the `First` or `Prev` buttons on the right side of the search query. These toggle whether to use the First or Previous value (respectfully) as the actual search query. 
