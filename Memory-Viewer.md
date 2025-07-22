@@ -8,7 +8,7 @@ The 'Address' field can be used to jump to a specific address in memory, and wil
 
 > [!Note]
 > When scrolling up/down, you may notice question marks, this just means those lines are being read from the console in the background. They will soon
-> become filled with actual data.
+> become filled with actual data. When auto-refresh is running, those lines cannot be read since the connection will be busy.
 
 # Auto refresh
 Auto refresh is an optional feature, due to how slow data reading can be. 
