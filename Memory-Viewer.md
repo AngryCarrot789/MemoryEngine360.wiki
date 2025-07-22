@@ -1,11 +1,14 @@
 # The memory viewer (aka hex editor)
 
-Once connected to a console, in the "Saved Addresses" panel will be a green chip. Click it, and it will show a new window.
-It will automatically fill in the Address/Length fields with the Start/Length fields in your scanning options.
+Accessible after connected to a console by clicking the green chip icon in the "Saved Addresses" panel.
 
-Then click Read All, and it will first read the data from the console (progress shown in the activity bar in main window) and then present it in the hex editor.
+The 'Address' field can be used to jump to a specific address in memory, and will be copied from your search options' Start field when the window opens. The 'Count' field is not in use and will be removed.
 
 ![image](https://github.com/user-attachments/assets/61c2b260-f140-41d9-a764-f22eab0b4925)
+
+> [!Note]
+> When scrolling up/down, you may notice question marks, this just means those lines are being read from the console in the background. They will soon
+> become filled with actual data.
 
 # Auto refresh
 Auto refresh is an optional feature, due to how slow data reading can be. 
