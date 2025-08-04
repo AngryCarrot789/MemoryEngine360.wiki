@@ -3,8 +3,7 @@
 Here you can find in-depth information about how to use this program. A simplified wiki exists at https://consolemods.org/wiki/Xbox_360:MemoryEngine360
 
 # Setup
-
-You will need XBDM (Xbox Debug Monitor) installed as a plugin on your console. This can be done easily using Aurora's homebrew store and DashLaunch.
+To use for an xbox 360, you will need XBDM (Xbox Debug Monitor) installed as a plugin on your console. This can be done easily using Aurora's homebrew store and DashLaunch.
 
 - On the Aurora dashboard, click the Back button on your controller, click **Scripts**, click **Homebrew Store**, click **Other**, and click **Debugger Tools**. It will show a prompt, click **Yes**.
 - Launch DashLaunch, and expand the Plugins section. `plugin1` should link to where xbdm.xex was downloaded (by default, it's **Hdd:\Debug\Xbdm.xex**)
