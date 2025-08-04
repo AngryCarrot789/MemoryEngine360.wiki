@@ -2,9 +2,19 @@
 
 Here you can find in-depth information about how to use this program. A simplified wiki exists at https://consolemods.org/wiki/Xbox_360:MemoryEngine360
 
-# Quick start
+# Setup
 
-Press `CTLR + O` or click `File > Connect to console...`. Select Xbox 360 (XBDM), which is the recommended default connection for XB360, and click Connect. 
+You will need XBDM (Xbox Debug Monitor) installed as a plugin on your console. This can be done easily using Aurora's homebrew store and DashLaunch.
+
+- On the Aurora dashboard, click the Back button on your controller, click **Scripts**, click **Homebrew Store**, click **Other**, and click **Debugger Tools**. It will show a prompt, click **Yes**.
+- Launch DashLaunch, and expand the Plugins section. `plugin1` should link to where xbdm.xex was downloaded (by default, it's **Hdd:\Debug\Xbdm.xex**)
+- Reboot your Xbox 360.
+> [!NOTE]
+> JRPC2.xex does not seem to be required, but if you have trouble connecting, maybe add it as `plugin2`.
+
+# Connecting to a console
+
+Press `CTLR + O` or in the `File` menu click `Connect to console...`. Select **Xbox 360 (XBDM)**, which is the recommended default connection for XB360, and click `Connect`. 
 
 ![image](https://github.com/user-attachments/assets/93603198-8803-4d15-8974-52b4c7f36756)
 
