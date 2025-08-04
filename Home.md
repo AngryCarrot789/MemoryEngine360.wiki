@@ -1,6 +1,6 @@
 # Welcome to the MemoryEngine360 wiki!
 
-Here you can find in-depth information about how to use this program.
+Here you can find in-depth information about how to use this program. A simplified wiki exists at https://consolemods.org/wiki/Xbox_360:MemoryEngine360
 
 # Quick start
 
