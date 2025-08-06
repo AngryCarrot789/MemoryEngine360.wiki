@@ -12,12 +12,13 @@ This contains a list of sequences. The Run Count specified how many times to run
 
 Busy Priority is a special option for taking the busy token before starting the sequence, preventing anything else from using it. But by doing this, it stops things like the scanner and the memory viewer's auto refresh from working until the sequence stops. By enabling this without a dedicated connection, you can make the sequence run faster and in real time, whereas otherwise it might have to wait half a second to obtain it from someone else.
 
-Busy Priority is pointless when using a dedicated connection (see below for more info), since busy tokens are only needed for synchronizing the engine's connection.
+> [!Note]
+> Busy Priority is pointless when using a dedicated connection (see below for more info), since busy tokens are only needed for synchronizing the engine's connection.
 
 # Operation list panel
 This shows all of the operations the sequence will run. You can add more via the buttons at the top-right.
 
-The Operation Editor Panel shows one or more panels that let you edit the selected operation in the list above that wouldn't necessarily fit in the actual operation row, such as random triggering.
+The **Operation Editors** panel shows one or more panels that let you edit the selected operation (since some things wouldn't fit in the actual operation row, such as random triggering)
 
 ![image](https://github.com/user-attachments/assets/c23eb0c0-37d3-42c3-8445-006b16acd489)
 
@@ -33,11 +34,13 @@ The right side just shows the current status of the sequence and the operation c
 You can click and drag the grip icon on any sequence, operation or condition. Only 1 item can be dragged at a time, but this is being worked on to support dragging multiple items
 
 # Conditions
-Conditions allow a sequence to only run if all conditions are met. For example, you want to freeze/change/randomize a value(s) but only if another value (or as many values as you wish) are within a certain range or equal a certain value (e.g. check boolean is true, or player location is within a certain area)
+Conditions allow a sequence or operation to run only if all conditions are met. Below the tab item will show either the name of the selected sequence or operation whose conditions are being presented.
+
+For example, you want to freeze/change/randomize a value(s) but only if another value (or as many values as you wish) are within a certain range or equal a certain value (e.g. check boolean is true, or player location is within a certain area)
 
 ![image](https://github.com/user-attachments/assets/49ce8ec5-ce13-448f-b0b8-ca18559fee77)
 
->[Black Ops 1] Set the primary ammo to 999 when the player's X position is between 500 and 1000. Only tested on split screen.
+> [Black Ops 1] Set the primary ammo to 999 when the player's X position is between 500 and 1000. Only tested on split screen.
 
 So far, only Memory Compare is implemented. Click the button to add a new compare condition. Then configure the address to read, select a value type and enter the value, then finally click one of the compare type buttons. 
 
@@ -45,3 +48,12 @@ The console value is compared to the value you entered, so it follows the direct
 
 The little circle on the left is the Condition Met indicator. When all indicators are lit, the operations can run. Note, it updates at each iteration of the sequence's Run Count, so if the run count is 1, it only updates once and when met stays lit until the sequence stops.
 
+# Jumping/Labels
+You can force the sequence to jump to a `Label` operation, in any direction, using a `Jump To` operation. Ideally, you'd have conditions added to a jump operation so that, when the conditions are met, you jump over some other operations, and when the condition is not met, you run those operations that would have been skipped otherwise.
+
+> [!Note]
+> Jump operations will jump if no conditions are present (or they're all met, obviously)
+
+![image](https://github.com/user-attachments/assets/ca487d0a-a096-497b-8761-2bc9aa781b7c)
+
+This random example will constantly set `8303AA08` to `25`. If it remains `25` after 250 milliseconds, it sets `826000CC` to `5` and `826000D0` to `10`.
