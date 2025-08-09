@@ -11,7 +11,7 @@ First make sure you're connected to the console via the xbdm connection.
 The easiest way to memory dump the game is to open the module explorer (in the `Tools` menu), select the game on the left (usually called **default.xex**), then click the `Memory Dump` button on the top-right side. You'll see in the engine window's status bar it'll show the progress of the dump.
 
 > [!Note]
-> This memory dump is not in the latest release, you'll need to compile from sources
+> This button is not in the latest release, you'll need to compile from sources
 
 Alternatively you can go to `File > Memory Dump`, and specify the module's `Base Address` and `Module Size`.
 
