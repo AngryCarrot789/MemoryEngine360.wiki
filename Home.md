@@ -8,8 +8,7 @@ To use for an xbox 360, you will need XBDM (Xbox Debug Monitor) installed as a p
 - On the Aurora dashboard, click the Back button on your controller, click **Scripts**, click **Homebrew Store**, click **Other**, and click **Debugger Tools**. It will show a prompt, click **Yes**.
 - Launch DashLaunch, and expand the Plugins section. `plugin1` should link to where xbdm.xex was downloaded (by default, it's **Hdd:\Debug\Xbdm.xex**)
 - Reboot your Xbox 360.
-> [!NOTE]
-> JRPC2.xex does not seem to be required, but if you have trouble connecting, maybe add it as `plugin2`.
+- JRPC2.xex is only needed for certain `consolefeatures` commands, such as custom notifications.
 
 # Connecting to a console
 
