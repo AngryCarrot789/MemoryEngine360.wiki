@@ -1,6 +1,6 @@
 # Welcome to the MemoryEngine360 wiki!
 
-Here you can find in-depth information about how to use this program. A simplified wiki exists at https://consolemods.org/wiki/Xbox_360:MemoryEngine360
+Here you can find in-depth information about how to use this program. A simplified wiki, with examples, exists at https://consolemods.org/wiki/Xbox_360:MemoryEngine360
 
 # Setup
 To use for an xbox 360, you will need XBDM (Xbox Debug Monitor) installed as a plugin on your console. This can be done easily using Aurora's homebrew store and DashLaunch.
