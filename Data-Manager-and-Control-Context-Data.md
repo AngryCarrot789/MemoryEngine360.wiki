@@ -14,10 +14,9 @@ The entries are merged top-to-bottom, and descendants have priority over the val
 
 This process is fully automatic. When the local context of any control changes, the inherited context becomes invalidated, and the event `InheritedContextChangedEvent` is fired on every visual descendent of the control whose local context changes.
 
-The inherited context can also become invalidated when the visual parent of a control changes, and only when it changes to a valid parent which is also attached to the visual tree (has a visual root). 
-
-> Note, this behaviour can lead to undefined behaviour on controls not attached to the VT, however it massively improves the performance of auto-invalidation, and is therefore worth it. 
-
+> [!Warning]
+> When a control is attached to a visual tree, the current inherited data is invalidated and `InheritedContextChangedEvent` is invoked. However, this does not happen when a control is detached from the visual tree, which can lead to undefined behaviour with detached controls, however, it massively improves the performance of auto-invalidation, and is therefore worth it.
+> 
 > If you absolutely need to use inherited context of controls not attached to the VT, you can either invoke `InvalidateInheritedContext` and then access it, or use `EvaluateContextDataRaw()` (which is what `GetFullContextData()` calls when the data was invalidated)
 
 ### Suspending auto-invalidation when adding/removing multiple entries
@@ -31,6 +30,6 @@ change.Context.Set(ISomeInterface.DataKey, theObj);
 change.Context.Remove(MyDataKeys.RareDataKey);
 ```
 
-Modifications do not actually modify `theControl`'s local context, but instead, are added stored temporarily.
+Modifications do not actually modify `theControl`'s local context, but instead, are stored temporarily.
 
 Once `change.Dispose()` is called, it decreases the multi-change counter of `theControl`'s local context, and when it becomes 0, the modifications are applied to the local context and `DataManager.InvalidateInheritedContext` is invoked
