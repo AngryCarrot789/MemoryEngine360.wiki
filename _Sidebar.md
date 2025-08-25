@@ -10,6 +10,7 @@
     + [Task Sequencer (+memory freezing)](Sequencer-and-Memory-Freezing)
     + [Debugger](Debugger)
     + [Pointer Scanning](Pointer-Scanning)
+    + [File Explorer](File-Explorer)
   * Preferences/App Settings
     + [Keymap](App-Settings-Keymap)
     + [Themes](App-Settings-Themes)
