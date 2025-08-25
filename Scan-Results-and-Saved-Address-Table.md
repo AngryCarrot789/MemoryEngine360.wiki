@@ -35,7 +35,7 @@ Dynamic or Pointer addresses allow adding offsets to dereferenced pointers in a 
 
 For example in the screen shot above, `8201AD74->1758->18C4->144->118->11C`, we dereference 8201AD74, add 1758, then dereference that and add 18C4, ..., Dereference last value and add 11C.
 
-Then the final value will be the pointer containing the useful data, in this example, the X position of an AI player controller in the BO1 single player (switches between woods and bowman on the first mission randomly when you respawn).
+Then the final value will be the address of the useful data, in this example, the X position of an AI player controller in the BO1 single player (switches between woods and bowman on the first mission randomly when you respawn).
 
 ### Saving/Loading
 XML is used to serialize and deserialize saved addresses
