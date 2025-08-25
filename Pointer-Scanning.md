@@ -25,9 +25,13 @@ Note down the `Base Address` field of the game, which is in the **Addressing and
 ## Setup pointer scan options
 In the **Setup** tab is all of the options. Once a pointer map is loaded, you don't need to touch `Addressable Base` or `Addressable Length`.
 
-- `Max Depth` maximum number of offsets to a pointer.
-- `Minimum Offset` self explanatory. This is used to mitigate extremely long scans caused, I think, by linked lists whose nodes' next node pointer is at offset 0. By default, this value is `4`, however, this presents another issue: a pointer that points to another pointer will not be discovered by the scan, since the offset will be 0. Set this to 0 if you're not finding anything.
-- There are two maximum offsets. The `<2` ideally should be larger than the `>= 2` field, the general idea being, a small struct won't point to a huge struct, but this isn't always the case, which is why these two fields have the same default value of `0x4000`
+- `Max Depth` maximum number of offsets a pointer chain can have (e.g. when `4`, `820060CC->FF->2CC->565->8F8` is discoverable, since it has no more than 4 offsets).
+- `Minimum Offset` smallest offset value allowed. This is used to mitigate extremely long scans caused, I think, by linked lists whose nodes' next node pointer is at offset `0`. By default, this value is `4`, however, this presents another issue: a pointer that points to another pointer will not be discoverable. 
+
+  Set this value to `0` if you're not finding anything.
+- There are two maximum offsets (which are the maximum allowed offset from a base address, e.g., when `0x4000`, the pointer `82006000->40FF->2FC` will not be found). 
+
+  The `<2` ideally should be equal or larger than the `>= 2` field, the general idea being, a small struct won't point to a huge struct, but this isn't always the case, which is why these two fields have the same default value of `0x4000`
 - `Search Address` is the actual address you want to search for, e.g. the ammo count in a game.
 - `Alignment` is the size of a pointer. You shouldn't necessarily need to change this.
 
