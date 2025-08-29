@@ -1,5 +1,4 @@
-Accessible via the `Tools` menu. This is a WIP tool, with many things missing. The most it can do is explore folders and launch files, however, some root-level folders cannot be opened (access denied errors).
+Accessible via the `Tools` menu. This is a WIP tool. It can only present basic information and launch files.
 
-![image](https://github.com/user-attachments/assets/5868c76c-ba7d-4d5b-bf83-8bfa92f15eff)
-
+![image](https://github.com/user-attachments/assets/1902c676-1733-4e65-ac3b-a078d82161e3)
 
