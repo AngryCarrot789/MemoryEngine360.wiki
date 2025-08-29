@@ -15,6 +15,7 @@
     + [Keymap](App-Settings-Keymap)
     + [Themes](App-Settings-Themes)
 * [API](API)
+  + [Making a custom connection](Custom-Connections)
   + [Busy Tokens](Busy-Tokens)
   + [Models and Binding](Models-And-Binding)
   + [Plugins](Plugins)
