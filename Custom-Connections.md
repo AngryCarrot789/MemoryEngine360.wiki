@@ -15,6 +15,15 @@ Then, override the method `Task<IConsoleConnection?> OpenConnection(UserConnecti
 
 - The `_info` parameter is a custom model object that your connection type can define. It is the same instance returned by the virtual method `UserConnectionInfo? CreateConnectionInfo(IContextData context)` (which returns `null` by default)
 
+This method can show message dialogs and return null if errors are encountered, e.g.:
+```cs
+// Note: OpenConnection is called on a background "Activity" thread, 
+// so you must jump back to the main thread via the application dispatcher
+await await ApplicationPFX.Instance.Dispatcher.InvokeAsync(async () {
+    await IMessageDialogService.Instance.ShowMessage("Error", "Encountered an error while connecting to PS2: " + errorText);
+});
+```
+
 Finally, register your connection type via the `ConsoleConnectionManager`. For example:
 ```cs
 ConsoleConnectionManager manager = ApplicationPFX.Instance.ServiceManager.GetService<ConsoleConnectionManager>();
