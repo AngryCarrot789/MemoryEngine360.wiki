@@ -18,7 +18,8 @@ Then, override the method `Task<IConsoleConnection?> OpenConnection(UserConnecti
 This method can show message dialogs and return null if errors are encountered, e.g.:
 ```cs
 // Note: OpenConnection is called on a background "Activity" thread, 
-// so you must jump back to the main thread via the application dispatcher
+// so you must jump back to the main thread via the application dispatcher.
+// Even though IMessageDialogService does this for us, it's still good to be explicit about it.
 await await ApplicationPFX.Instance.Dispatcher.InvokeAsync(async () {
     await IMessageDialogService.Instance.ShowMessage("Error", "Encountered an error while connecting to PS2: " + errorText);
 });
