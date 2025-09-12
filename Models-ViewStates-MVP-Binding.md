@@ -3,6 +3,26 @@ MemEngine360 uses a Code-Behind architecture; like MVC, except the views themsel
 - Models contain the properties and fire events when a property changes. When an event fires, it may mean different similar properties change
 - The views add/remove event handlers on the models, and update the appropriate controls.
 
+
+# View States
+In some places, and soon to be more, we use ViewStates. These contain UI specific information that we carry along side a model.
+
+For example, the class `TaskSequenceManagerViewState` contains a selection manager for `TaskSequence` objects, because selection has no business being inside of the `TaskSequenceManager` class. 
+
+It also contains the `ConditionHost` property, which is used by the UI to present the list of conditions. This property is updated when the primary selected sequence or operation changes.
+
+ViewStates are storable in different ways:
+- Internal field in a model
+- Model implements IComponentManager, and the ViewState object accesses itself from there
+- ConditionalWeakTable<MyModel, MyModelViewState>
+- ... and more
+
+Option 1 is by far the easiest but has a separation of concern problem (although since it's internal, we can probably get away with it), and doesn't work with custom plugin-defined view states.
+
+Option 2 is the best balance between SoC and flexibility, since a plugin can use custom view states for a model, which isn't possible with internal fields.
+
+Option 3 is very flexible since you can attach anything to a model, but at the cost of weak referenced keys, which could be an issue with 10,000s of weak referenced objects.
+
 # Binding helpers
 
 The `IBinder` framework, found in the namespace `PFXToolKitUI.Avalonia.Bindings`, aims to massively simplify binding model values to controls, and there's a lot of different binders for different scenarios. 
