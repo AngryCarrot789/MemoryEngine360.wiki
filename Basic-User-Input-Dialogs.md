@@ -17,7 +17,7 @@ These all use the user input info system. The base class is `UserInputInfo`.
 
 For example, if you want to accept two integer inputs:
 
-```
+```cs
 // Validate integer value -- display "Value too big" just for the fucks of it
 Action<ValidationArgs> validateInteger = (a) => {
     if (!uint.TryParse(a.Input, NumberStyles.HexNumber, null, out _)) {
@@ -55,7 +55,7 @@ if (await IUserInputDialogService.Instance.ShowInputDialogAsync(info) == true) {
 ## Creating custom user input info dialogs
 This is some example code for registering/mapping your model type to a control:
 
-```
+```cs
 UserInputDialogView.Registry.RegisterType<DoubleUserInputInfo>(() => new DoubleUserInputControl());
 ```
 
