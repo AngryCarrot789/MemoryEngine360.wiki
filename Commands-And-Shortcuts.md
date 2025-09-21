@@ -4,6 +4,24 @@ This system is inspired by IntelliJ IDEA's action system. The `CommandManager` c
 
 > [!Note]
 > It's recommended to use the command system instead of `AsyncRelayCommand` (or any other type of relay command), so that the same functionality can be triggered by buttons, menus, context menus and keyboard/mouse shortcuts seamlessly. The command system also provides info about the shortcut or the menu that caused the command to be executed.
+> 
+> If you still need `ICommand`, then consider using `DataManagerCommandWrapper`
+
+The command system also manages a "local" global context stack, using `AsyncLocal`, to associate the current `IContextData` with the async call frame. This is accessible via `CommandManager.LocalContextManager`. 
+
+This is useful for commands that show windows/dialogs; rather than query the current window manually, the dialog service (e.g `IUserInputDialogService` and `IMessageDialogService`) can access the current command context and query the active window. This is how it can be done:
+
+```cs
+IWindow? parentWindow = WindowContextUtils.GetUsefulWindow();
+if (parentWindow == null) {
+    return null; // invalid dialog result
+}
+
+IWindow window = parentWindow.WindowManager.CreateWindow(new WindowBuilder() {
+    ...
+    Parent = parentWindow,
+});
+```
 
 ## Example command
 
