@@ -8,23 +8,25 @@ To use for an xbox 360, you will need XBDM (Xbox Debug Monitor) installed as a p
 - On the Aurora dashboard, click the Back button on your controller, click **Scripts**, click **Homebrew Store**, click **Other**, and click **Debugger Tools**. It will show a prompt, click **Yes**.
 - Launch DashLaunch, and expand the Plugins section. `plugin1` should link to where xbdm.xex was downloaded (by default, it's **Hdd:\Debug\Xbdm.xex**)
 - Reboot your Xbox 360.
-- JRPC2.xex is only needed for certain `consolefeatures` commands, such as custom notifications.
 
 # Connecting to a console
 
-Press `CTLR + O` or in the `File` menu click `Connect to console...`. Select **Xbox 360 (XBDM)**, which is the recommended default connection for XB360, and click `Connect`. 
+Press `CTLR + O` or click `File` > `Connect to console...`. Select **Xbox 360 (XBDM)**, which is the recommended default connection for XB360, and click `Connect`. 
 
 ![image](https://github.com/user-attachments/assets/93603198-8803-4d15-8974-52b4c7f36756)
 
 From there, enter a value in the search query, select your Data Type and click First Scan. There's still lots of options to configure if you need more advanced scans.
 
 ## Configure scanning options
-Set `Data Type` to the type of value you want to search for. All integer types are signed except for byte which is unsigned.
+Set `Data Type` to the type of value you want to search for. All integer types are signed, except for `byte`.
 
-When searching for numbers, set the `Compare Mode` to what you want. For example, Equals matches if the console value equals the search query, LessThan matches when the console values is less than the search query, and Between gives a result when the console value is between the two search queries.
+When searching for numbers, adjust `Compare Mode` to fit your scan. For example:
+- `Equals` matches if the console value equals the search query
+- `LessThan` matches when the console values is less than the search query
+- `Between` matches when the console value is between the two search queries.
+- ... and more
 
 You can specify the string encoding type. The default is ASCII, since most strings will be using that.
-
 
 ### Pattern Scanning
 
@@ -32,13 +34,13 @@ The `ByteArray` data type is the pattern scanning type. Wildcard characters are 
 
 For example, when searching for `FF ? ? C7 ? F2`, you may find the address of `FF A2 00 C7 6B F2`, `FF 4A 10 C7 2F F2`, etc.
 
-You can technically scan for integers or 
-
 ### Additional Options
 
-Here you can specify a start address and also how many bytes you want to read. By default, the start is 0x82600000, which is where most games start at, and the length is `0x1000000` or 16MB.
+Here you can specify a start address and also how many bytes you want to process. By default, the start is 0x82600000, which is where most games start at, and the length is `0x1000000` (which is 16MB).
 
-Alignment is the value added to the address after each iteration of scanning a value. E.g. if you search at `0x82600000` and align is 4, the addresses scanned are `0x82600000`, `0x82600004`, `0x82600008`, etc. Typically, fields of a struct are aligned to their size, so you can safely assume Int16 aligns to 2 bytes, Int64 aligns to 8, and so on. This is selected automatically for you, but you can change this value (e.g. packed struct)
+`Alignment` is the value added to the address after each iteration of scanning a value. If you search at `0x82600000` and the alignment is 4, the addresses scanned are `0x82600000`, `0x82600004`, `0x82600008`, etc. 
+
+Typically, fields of a struct are aligned to the size of the field type, so you can safely assume Int16 aligns to 2 bytes, Int64 aligns to 8, and so on. This is selected automatically for you, but you can change this value (e.g. packed struct)
 
 > Note: make sure your start address suits the alignment, as in, don't set the start address to something like `0x82600023` if you're searching for an Int32, instead, start searching at `0x82600020`
 
