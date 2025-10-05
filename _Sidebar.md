@@ -11,6 +11,7 @@
     + [Debugger](Debugger)
     + [Pointer Scanning](Pointer-Scanning)
     + [File Explorer](File-Explorer)
+    + [Lua Scripting](Lua-Scripting)
   * Preferences/App Settings
     + [Keymap](App-Settings-Keymap)
     + [Themes](App-Settings-Themes)
