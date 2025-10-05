@@ -1,26 +1,100 @@
-Accessible in the tools menu (`Tools > Scripting`), this is an alternative to the Task Sequencer for those who prefer coding rather than visual programming. Currently, only integer and floating point numbers can be read and written.
-
-This is still WIP; features like save/save as and open file are missing.
+Accessible in the tools menu (`Tools > Scripting`), this is an alternative to the Task Sequencer for those who prefer coding rather than visual programming.
 
 ![](https://github.com/user-attachments/assets/a67005d8-0057-4e51-8ff2-692c2c7921c0)
 
 # Reading and Writing values
 First you must connect to a console. At the moment, each script requires its own dedicated connection. Click the 3rd button on the bottom-left of the screen to open the connection dialog.
 
-The `engine` table contains the functions for network operations.
+The `engine` table contains the functions for network operations. The list of available methods:
+- `readnumber(address : string|number, type : string) : number`
+- `writenumber(address : string|number, type : string, value : number)`
+- `readstring(address : string|number, length : number) : string`
+- `writestring(address : string|number, value : string)`
+- `setfrozen(freeze : boolean) : boolean`
 
-## `engine.readnumber(address : string|number, type : string) : number`
-This function takes either a number parameter, or a string formatted as hex ('0x' prefix is not required).
+  The return value is whether the frozen state was changed. E.g. if already frozen, it returns false.
+- `isfrozen() : boolean`
+- `sendnotification(icon : string, message : string?)`
 
-The second parameter is the data type, which can be `byte`, `short`, `int`, `long`, `float` or `double`. 
+  Scroll down for more info on the available icons. The message is optional, and some icons do not use the message.
+- `drivelist() : array[name]` (as in, returns an "array" table containing each drive name)
+- `deleterecursive(path : string)`
+- `launchfile(path : string)`
+- `movefile(oldPath : string, newPath : string)`
+- `mkdir(dirPath : string)`
 
-The return value is the number.
+Functions that take an address must be either a number, or a string formatted as hex ('0x' prefix is not required).
 
-## `engine.writenumber(address : string|number, type : string, value : number)`
-The first 2 parameters are the same as `engine.readnumber`.
+Functions that take a number-based data type must be one of `byte`, `short`, `int`, `long`, `float` or `double`
 
-The third parameter is the numeric value.
+All of these functions will produce an error if not connected to a console.
 
----
+For notifications, this is a list of supported icon types (XNotifyLogo):
+- XBOX_LOGO
+- NEW_MESSAGE_LOGO
+- FRIEND_REQUEST_LOGO
+- NEW_MESSAGE
+- FLASHING_XBOX_LOGO
+- GAMERTAG_SENT_YOU_A_MESSAGE
+- GAMERTAG_SINGED_OUT
+- GAMERTAG_SIGNEDIN
+- GAMERTAG_SIGNED_INTO_XBOX_LIVE
+- GAMERTAG_SIGNED_IN_OFFLINE
+- GAMERTAG_WANTS_TO_CHAT
+- DISCONNECTED_FROM_XBOX_LIVE
+- DOWNLOAD
+- FLASHING_MUSIC_SYMBOL
+- FLASHING_HAPPY_FACE
+- FLASHING_FROWNING_FACE
+- FLASHING_DOUBLE_SIDED_HAMMER
+- GAMERTAG_WANTS_TO_CHAT_2
+- PLEASE_REINSERT_MEMORY_UNIT
+- PLEASE_RECONNECT_CONTROLLERM
+- GAMERTAG_HAS_JOINED_CHAT
+- GAMERTAG_HAS_LEFT_CHAT
+- GAME_INVITE_SENT
+- FLASH_LOGO
+- PAGE_SENT_TO
+- FOUR_2
+- FOUR_3
+- ACHIEVEMENT_UNLOCKED
+- FOUR_9
+- GAMERTAG_WANTS_TO_TALK_IN_VIDEO_KINECT
+- VIDEO_CHAT_INVITE_SENT
+- READY_TO_PLAY
+- CANT_DOWNLOAD_X
+- DOWNLOAD_STOPPED_FOR_X
+- FLASHING_XBOX_CONSOLE
+- X_SENT_YOU_A_GAME_MESSAGE
+- DEVICE_FULL
+- FOUR_7
+- FLASHING_CHAT_ICON
+- ACHIEVEMENTS_UNLOCKED
+- X_HAS_SENT_YOU_A_NUDGE
+- MESSENGER_DISCONNECTED
+- BLANK
+- CANT_SIGN_IN_MESSENGER
+- MISSED_MESSENGER_CONVERSATION
+- FAMILY_TIMER_X_TIME_REMAINING
+- DISCONNECTED_XBOX_LIVE_11_MINUTES_REMAINING
+- KINECT_HEALTH_EFFECTS
+- FOUR_5
+- GAMERTAG_WANTS_YOU_TO_JOIN_AN_XBOX_LIVE_PARTY
+- PARTY_INVITE_SENT
+- GAME_INVITE_SENT_TO_XBOX_LIVE_PARTY
+- KICKED_FROM_XBOX_LIVE_PARTY
+- NULLED
+- DISCONNECTED_XBOX_LIVE_PARTY
+- DOWNLOADED
+- CANT_CONNECT_XBL_PARTY
+- GAMERTAG_HAS_JOINED_XBL_PARTY
+- GAMERTAG_HAS_LEFT_XBL_PARTY
+- GAMER_PICTURE_UNLOCKED
+- AVATAR_AWARD_UNLOCKED
+- JOINED_XBL_PARTY
+- PLEASE_REINSERT_USB_STORAGE_DEVICE
+- PLAYER_MUTED
+- PLAYER_UNMUTED
+- FLASHING_CHAT_SYMBOL
+- UPDATING
 
-Both of these functions will throw an exception when the address or type or value is invalid. They will also throw if not connected to a console.
