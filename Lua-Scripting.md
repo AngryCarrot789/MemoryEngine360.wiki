@@ -57,7 +57,11 @@ The `engine` table contains the functions for network operations. The list of av
       print(drive)
   end
   ```
-- `getfiles(path : string, includeFiles : boolean, includeDirs : boolean)`
+- `getfiles(path : string, includeFiles : boolean, includeDirs : boolean) : array[name]`
+  
+  Returns an "array" table of files and folders, where each value in the table is the **name** (relative to the given path). Directories end with the path separator char (which is `\` on xbox). You can use `engine.pathseparator()` to find out what it is.
+
+  The parameters `includeFiles` and `includeDirs` specify whether to include files and directories in the results. Setting both to false will yield no results.
 - `deleterecursive(path : string)`
 - `launchfile(path : string)`
 - `movefile(oldPath : string, newPath : string)`
