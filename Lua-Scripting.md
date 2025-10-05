@@ -2,8 +2,34 @@ Accessible in the tools menu (`Tools > Scripting`), this is an alternative to th
 
 ![](https://github.com/user-attachments/assets/a67005d8-0057-4e51-8ff2-692c2c7921c0)
 
-# Reading and Writing values
-First you must connect to a console. At the moment, each script requires its own dedicated connection. Click the 3rd button on the bottom-left of the screen to open the connection dialog.
+# Connection
+Scripts will use the engine's connection by default. However, like task sequences, each script can have its own dedicated connection. Click the 3rd button on the bottom-left of the screen to open the connection dialog, or right-click the tab and click `Connect to Console`.
+
+# Example "tree"
+
+```lua
+function isdirectory(path)
+    return path:sub(-1) == "\\"
+end
+
+function printchildren(filePath, prefix)
+    local tab = engine.getfiles(filePath, true, true)
+    for i, val in pairs(tab) do
+        print(prefix .. val)
+        if (isdirectory(val)) then
+            printchildren(filePath .. val, prefix .. "  ")
+        end
+    end    
+end
+
+local myDrives = engine.drivelist()
+for i, drive in pairs(myDrives) do
+    print(drive)
+    printchildren(drive, "  ")
+end
+```
+
+# Engine Functions
 
 The `engine` table contains the functions for network operations. The list of available methods:
 - `readnumber(address : string|number, type : string) : number`
@@ -13,15 +39,30 @@ The `engine` table contains the functions for network operations. The list of av
 - `setfrozen(freeze : boolean) : boolean`
 
   The return value is whether the frozen state was changed. E.g. if already frozen, it returns false.
+  ```lua
+  local didFreeze = engine.setfrozen(true)
+  local didUnFreeze = engine.setfrozen(false)
+  ```
 - `isfrozen() : boolean`
 - `sendnotification(icon : string, message : string?)`
 
   Scroll down for more info on the available icons. The message is optional, and some icons do not use the message.
+  ```lua
+  engine.sendnotification("GAMERTAG_SENT_YOU_A_MESSAGE", "CooLGamer")
+  ```
 - `drivelist() : array[name]` (as in, returns an "array" table containing each drive name)
+  ```lua
+  local things = engine.drivelist()
+  for i, drive in pairs(things) do
+      print(drive)
+  end
+  ```
+- `getfiles(path : string, includeFiles : boolean, includeDirs : boolean)`
 - `deleterecursive(path : string)`
 - `launchfile(path : string)`
 - `movefile(oldPath : string, newPath : string)`
 - `mkdir(dirPath : string)`
+- `pathseparator() : string`
 
 Functions that take an address must be either a number, or a string formatted as hex ('0x' prefix is not required).
 
