@@ -143,3 +143,7 @@ For notifications, this is a list of supported icon types (XNotifyLogo):
 - FLASHING_CHAT_SYMBOL
 - UPDATING
 
+# Coroutines
+These are not currently enabled, because LuaCSharp (the library used for lua scripting) does not appear to use native threads for each coroutine, but instead switches between them. And having tested them, there seems to be a bug with them never stopping, so they are disabled for now.
+
+And also, any network operation (i.e. reading or writing values, reading from file system, etc.) requires obtaining a lock (BusyLock token) on the connection so that no other thread may access it during that operation. This makes coroutines practically useless for scripts trying to do things with the console.
