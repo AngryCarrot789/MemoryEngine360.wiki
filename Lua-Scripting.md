@@ -45,6 +45,7 @@ The `engine` table contains the functions for network operations. The list of av
   ```
 - `isfrozen() : boolean`
 - `sendnotification(icon : string, message : string?)`
+  
   The [XNotifyLogo Types](#xnotifylogo-types) section contains a list of available logo types. The message is optional, and some icons do not use the message.
 
   ```lua
@@ -59,7 +60,9 @@ The `engine` table contains the functions for network operations. The list of av
   ```
 - `getfiles(path : string, includeFiles : boolean, includeDirs : boolean) : array[name]`
   
-  Returns an "array" table of files and folders, where each value in the table is the **name** (relative to the given path). Directories end with the path separator char (which is `\` on xbox). You can use `engine.pathseparator()` to find out what it is.
+  Returns an "array" table of files and folders, where each value in the table is the **name** (relative to the given path). 
+
+  Directories end with the path separator char (which is `\` on xbox). You can use `engine.pathseparator()` to find out what it is.
 
   The parameters `includeFiles` and `includeDirs` specify whether to include files and directories in the results. Setting both to false will yield no results.
 - `deleterecursive(path : string)`
@@ -82,8 +85,6 @@ And also, any network operation (i.e. reading or writing values, reading from fi
 # JRPC
 When JRPC2 is installed on your console, these functions allow you to make remote calls. Be really careful with what you do, of course. This is still a WIP, so testing and bug reports would be appreciated.
 > [!Note]
-> COMING SOON! NOT IN DEBUG RELEASE YET. WILL REMOVE THIS MESSAGE ONCE IT IS. 
->
 > Remote procedure calls are not currently in the v1.1.8 release, only in the debug builds
 
 ## Function Arguments
