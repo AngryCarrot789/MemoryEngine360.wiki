@@ -88,13 +88,11 @@ When JRPC2 is installed on your console, these functions allow you to make remot
 > Remote procedure calls are not currently in the v1.1.8 release, only in the debug builds
 
 ## Function Arguments
-These functions will have an `argarray` argument at the end of the function. An `argarray` is a table containing tables, and those tables must contain two array elements:
-- Type (string)
+These functions accept arguments in the forms of a "tuple" table, which is an array of two elements:
+- Type (string). One of: `byte`, `int`, `ulong`, `float`, `byte[]`, `int[]`, `ulong[]`, `float[]` and `string`
 - Value (any, based on the type)
 
-The available value types are: `byte`, `int`, `ulong`, `float`, `byte[]`, `int[]`, `ulong[]`, `float[]` and `string`. 
-
-Array values are strings with comma-separated values, e.g. an int array could be `{"int[]", "0,1,32,0x40"}`. 
+Array values are strings with comma-separated values, e.g. an int array argument could be `{"int[]", "0,1,32,0x40"}`. 
 
 > [!Note]
 > Integer values represented by strings (including in arrays, since they must be strings), are parsed as decimal by default. Prefix with `"0x"` to parse as hexadecimal.
@@ -111,8 +109,8 @@ jrpc.callvoidat("0x822CB3E8", {"int", "0x3FA"}, {"string", "rank_prestige10"})
 ```
 
 ## Available Functions
-- `callvoidat(address : number|string, args : argarray)`
-- `callvoidin(module : string, ordinal : number|string, args : argarray)`
+- `callvoidat(address : number|string, args...)`
+- `callvoidin(module : string, ordinal : number|string, args...)`
 
 # XNotifyLogo Types
 For notifications, this is a list of supported icon types (XNotifyLogo):
