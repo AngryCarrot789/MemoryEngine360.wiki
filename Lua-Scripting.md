@@ -174,3 +174,7 @@ Example arguments:
 
 # Functions
 - `callvoidat(address : number|string, args : argarray)`
+- `callvoidin(module : string, ordinal : number|string, args : argarray)`
+
+# Example Usages
+- `jrpc.callvoidat("0x822CB3E8", {"int", "0x3FA"}, {"string", "rank_prestige10"})`
