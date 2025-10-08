@@ -87,6 +87,8 @@ When JRPC2 is installed on your console, these functions allow you to make remot
 > [!Note]
 > Remote procedure calls are not currently in the v1.1.8 release, only in the debug builds
 
+The functions are accessible via the `jrpc` global table.
+
 ## Function Arguments
 These functions accept arguments in the forms of a "tuple" table, which is an array of two elements:
 - Type (string). One of: `byte`, `int`, `ulong`, `float`, `byte[]`, `int[]`, `ulong[]`, `float[]` and `string`
@@ -98,9 +100,11 @@ Array values are strings with comma-separated values, e.g. an int array argument
 > Integer values represented by strings (including in arrays, since they must be strings), are parsed as decimal by default. Prefix with `"0x"` to parse as hexadecimal.
 
 Example arguments:
-- `callvoidat("0x12345678", {"byte", "0"}, {"byte", "0x40"})`
-- `callvoidat("0x12345678", {"string", "hello!"}, {"int", 24}, {"int[]", "0x89502234,0x2455003D"})`
-- `callvoidat("0x12345678", {"string", ""}, {"int", 24}, {"byte[]", "0xFF,255"})`
+```lua
+callvoidat("0x12345678", {"byte", "0"}, {"byte", "0x40"})
+callvoidat("0x12345678", {"string", "hello!"}, {"int", 24}, {"int[]", "0x89502234,0x2455003D"})
+callvoidat("0x12345678", {"string", ""}, {"int", 24}, {"byte[]", "0xFF,255"})
+```
 
 ## Example Usages
 ### MW3 (TU23) `void SV_SetConfigString(int index, string value)`
@@ -109,8 +113,10 @@ jrpc.callvoidat("0x822CB3E8", {"int", "0x3FA"}, {"string", "rank_prestige10"})
 ```
 
 ## Available Functions
-- `callvoidat(address : number|string, args...)`
-- `callvoidin(module : string, ordinal : number|string, args...)`
+```lua
+jrpc.callvoidat(address : number|string, args...)
+jrpc.callvoidin(module : string, ordinal : number|string, args...)
+```
 
 # XNotifyLogo Types
 For notifications, this is a list of supported icon types (XNotifyLogo):
