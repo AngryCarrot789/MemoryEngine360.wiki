@@ -147,3 +147,30 @@ For notifications, this is a list of supported icon types (XNotifyLogo):
 These are not currently enabled, because LuaCSharp (the library used for lua scripting) does not appear to use native threads for each coroutine, but instead switches between them. And having tested them, there seems to be a bug with them never stopping, so they are disabled for now.
 
 And also, any network operation (i.e. reading or writing values, reading from file system, etc.) requires obtaining a lock (BusyLock token) on the connection so that no other thread may access it during that operation. This makes coroutines practically useless for scripts trying to do things with the console.
+
+# JRPC
+When JRPC2 is installed on your console, these functions allow you to make remote calls. Be really careful with what you do, of course. This is still a WIP, so testing and bug reports would be appreciated.
+> [!Note]
+> COMING SOON! NOT IN DEBUG RELEASE YET. WILL REMOVE THIS MESSAGE ONCE IT IS. 
+>
+> Remote procedure calls are not currently in the v1.1.8 release, only in the debug builds
+
+## Function Arguments
+These functions will have an `argarray` argument at the end of the function. An `argarray` is a table containing tables, and those tables must contain two array elements:
+- Type (string)
+- Value (any, based on the type)
+
+The available value types are: `byte`, `int`, `ulong`, `float`, `byte[]`, `int[]`, `ulong[]`, `float[]` and `string`. 
+
+Array values are strings with comma-separated values, e.g. an int array could be `{"int[]", "0,1,32,0x40"}`. 
+
+> [!Note]
+> Integer values represented by strings (including in arrays, since they must be strings), are parsed as decimal by default. Prefix with `"0x"` to parse as hexadecimal.
+
+Example arguments:
+- `callvoidat("0x12345678", {"byte", "0"}, {"byte", "0x40"})`
+- `callvoidat("0x12345678", {"string", "hello!"}, {"int", 24}, {"int[]", "0x89502234,0x2455003D"})`
+- `callvoidat("0x12345678", {"string", ""}, {"int", 24}, {"byte[]", "0xFF,255"})`
+
+# Functions
+- `callvoidat(address : number|string, args : argarray)`
