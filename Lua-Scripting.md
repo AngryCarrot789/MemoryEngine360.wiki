@@ -172,9 +172,12 @@ Example arguments:
 - `callvoidat("0x12345678", {"string", "hello!"}, {"int", 24}, {"int[]", "0x89502234,0x2455003D"})`
 - `callvoidat("0x12345678", {"string", ""}, {"int", 24}, {"byte[]", "0xFF,255"})`
 
-# Functions
+## Example Usages
+### MW3 (TU23) `void SV_SetConfigString(int index, string value)`
+```lua
+jrpc.callvoidat("0x822CB3E8", {"int", "0x3FA"}, {"string", "rank_prestige10"})
+```
+
+## Available Functions
 - `callvoidat(address : number|string, args : argarray)`
 - `callvoidin(module : string, ordinal : number|string, args : argarray)`
-
-# Example Usages
-- `jrpc.callvoidat("0x822CB3E8", {"int", "0x3FA"}, {"string", "rank_prestige10"})`
