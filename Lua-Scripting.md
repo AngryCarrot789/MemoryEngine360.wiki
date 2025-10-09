@@ -1,6 +1,6 @@
 Accessible in the tools menu (`Tools > Scripting`), this is an alternative to the Task Sequencer for those who prefer coding rather than visual programming.
 
-![](https://github.com/user-attachments/assets/a67005d8-0057-4e51-8ff2-692c2c7921c0)
+![Example](https://github.com/user-attachments/assets/79167504-00ee-4358-808c-5a00a9254fdd)
 
 # Connection
 Scripts will use the engine's connection by default. However, like task sequences, each script can have its own dedicated connection. Click the 3rd button on the bottom-left of the screen to open the connection dialog, or right-click the tab and click `Connect to Console`.
