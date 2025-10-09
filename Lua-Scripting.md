@@ -96,6 +96,18 @@ These functions accept arguments in the forms of a "tuple" table, which is an ar
 
 Array values are strings with comma-separated values, e.g. an int array argument could be `{"int[]", "0,1,32,0x40"}`. 
 
+### Return value "`rcptype`"
+This is used for function calls with return values. Supported values:
+- `byte`
+- `int`
+- `ulong`
+- `float`
+- `byte[length]` e.g. `byte[4]`
+- `int[length]` e.g. `int[4]`
+- `ulong[length]` e.g. `ulong[4]`
+- `float[length]` e.g. `float[4]`
+- `string`
+
 > [!Note]
 > Integer values represented by strings (including in arrays, since they must be strings), are parsed as decimal by default. Prefix with `"0x"` to parse as hexadecimal.
 
@@ -104,6 +116,7 @@ Example arguments:
 callvoidat("0x12345678", {"byte", "0"}, {"byte", "0x40"})
 callvoidat("0x12345678", {"string", "hello!"}, {"int", 24}, {"int[]", "0x89502234,0x2455003D"})
 callvoidat("0x12345678", {"string", ""}, {"int", 24}, {"byte[]", "0xFF,255"})
+local text = callin("string", "MyCoolModule", "0x20", {"int", 24}, {"byte[]", "0xFF,255,127,0x7F"})
 ```
 
 ## Example Usages
@@ -114,8 +127,27 @@ jrpc.callvoidat("0x822CB3E8", {"int", "0x3FA"}, {"string", "rank_prestige10"})
 
 ## Available Functions
 ```lua
+jrpc.getprocaddress(module : string, ordinal : number|string)
+
 jrpc.callvoidat(address : number|string, args...)
+jrpc.callvoidat_vm(address : number|string, args...)
+jrpc.callvoidat_sys(address : number|string, args...)
+jrpc.callvoidat_vm_sys(address : number|string, args...)
+
+jrpc.callat(returnType : rcptype, address : number|string, args...)
+jrpc.callat_vm(returnType : rcptype, address : number|string, args...)
+jrpc.callat_sys(returnType : rcptype, address : number|string, args...)
+jrpc.callat_vm_sys(returnType : rcptype, address : number|string, args...)
+
 jrpc.callvoidin(module : string, ordinal : number|string, args...)
+jrpc.callvoidin_vm(module : string, ordinal : number|string, args...)
+jrpc.callvoidin_sys(module : string, ordinal : number|string, args...)
+jrpc.callvoidin_vm_sys(module : string, ordinal : number|string, args...)
+
+jrpc.callin(returnType : rcptype, module : string, ordinal : number|string, args...)
+jrpc.callin_vm(returnType : rcptype, module : string, ordinal : number|string, args...)
+jrpc.callin_sys(returnType : rcptype, module : string, ordinal : number|string, args...)
+jrpc.callin_vm_sys(returnType : rcptype, module : string, ordinal : number|string, args...)
 ```
 
 # XNotifyLogo Types
