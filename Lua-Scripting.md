@@ -71,9 +71,9 @@ The `engine` table contains the functions for network operations. The list of av
 - `mkdir(dirPath : string)`
 - `pathseparator() : string`
 
-Functions that take an address must be either a number, or a string formatted as hex ('0x' prefix is not required).
+Functions that take an address must be either a number or a string. For strings, prefix with `"0x"` to parse as hexadecimal.
 
-Functions that take a number-based data type must be one of `byte`, `short`, `int`, `long`, `float` or `double`
+Functions that take a number-based data type must be one of `byte`, `short`, `int`, `long`, `float` or `double`.
 
 All of these functions will produce an error if not connected to a console.
 
