@@ -116,7 +116,9 @@ Example arguments:
 callvoidat("0x12345678", {"byte", "0"}, {"byte", "0x40"})
 callvoidat("0x12345678", {"string", "hello!"}, {"int", 24}, {"int[]", "0x89502234,0x2455003D"})
 callvoidat("0x12345678", {"string", ""}, {"int", 24}, {"byte[]", "0xFF,255"})
+-- UNTESTED!
 local text = callin("string", "MyCoolModule", "0x20", {"int", 24}, {"byte[]", "0xFF,255,127,0x7F"})
+local myArrayTableWithLen32 = callat("byte[32]", "0x80004000", {"int[]", "24,0x7fffffff"})
 ```
 
 ## Example Usages
@@ -149,6 +151,7 @@ jrpc.callin_vm(returnType : rcptype, module : string, ordinal : number|string, a
 jrpc.callin_sys(returnType : rcptype, module : string, ordinal : number|string, args...)
 jrpc.callin_vm_sys(returnType : rcptype, module : string, ordinal : number|string, args...)
 ```
+For more info on `rpctype`, see [RPCType](#return-value-rcptype)
 
 # XNotifyLogo Types
 For notifications, this is a list of supported icon types (XNotifyLogo):
