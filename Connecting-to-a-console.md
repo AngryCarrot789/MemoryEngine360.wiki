@@ -1,6 +1,6 @@
 Click `File > Connect to console...` or press `CTRL+O`. It will open up a dialog for connecting to a console. By default, XBDM is selected.
 
-![image](https://github.com/user-attachments/assets/c3722a4b-ca18-426d-8619-d9a1832939e6)
+![image](https://github.com/user-attachments/assets/75c3b351-a3b0-43e6-8027-c640a3772753)
 
 ### The left side shows a list of supported connection types.
 
@@ -9,6 +9,11 @@ Click `File > Connect to console...` or press `CTRL+O`. It will open up a dialog
 - XBDM uses the Xbox Debug Monitor's command system. It provides the most features that Memory Engine uses and is well tested, but seems slightly slower than XDevkit when reading values
 
 - XDevkit uses COM objects, implemented by `xbdm.dll` which you get when you install Xbox 360 neighbourhood. This connection is only really here as a point of concept; the XBDM connection can do almost everything this one can, since XDevkit uses XBDM behind the scenes anyway
+
+- PS3 CCAPI uses the CCAPI library to read/write memory values. You must download `CCAPI.dll` manually and place it in the same folder as `MemoryEngine360.exe`. However, when you try to connect it will open a link to **enstoneworld.com** to download the latest supported version, and then prompt you to specify the location of the .rar file. It will then be automatically unzipped and `CCAPI.dll` will be placed in the same folder as `MemoryEngine360.exe`
+
+> [!NOTE]
+> PS3 CCAPI is still WIP and is only available in the debug builds. Basic read/write operations are supported.
 
 There's also a debug connection called "Test", that either does nothing, or throws an IO or timeout exception when attempting to read/write. This is used to ensure errors are handled properly
 
