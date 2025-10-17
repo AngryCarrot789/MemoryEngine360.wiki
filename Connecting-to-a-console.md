@@ -17,7 +17,7 @@ Click `File > Connect to console...` or press `CTRL+O`. It will open up a dialog
 
 There's also a debug connection called "Test", that either does nothing, or throws an IO or timeout exception when attempting to read/write. This is used to ensure errors are handled properly
 
-> Memory Engine is designed to be pretty flexible. It allows you to register any number of connection types, e.g. for a PS3. So feel free to try writing one for yourself! See [MemEngine360.Xbox360XBDM](https://github.com/AngryCarrot789/MemoryEngine360/tree/master/MemEngine360.Xbox360XBDM) for examples.
+> Memory Engine is designed to be pretty flexible. It allows you to register custom connections, like with PS3 CCAPI. So feel free to try writing one for yourself! See [MemEngine360.Xbox360XBDM](https://github.com/AngryCarrot789/MemoryEngine360/tree/master/MemEngine360.Xbox360XBDM) for examples.
 
 # Dedicated Connection
 Some things, such as Task Sequences, the Debugger, and Lua Scripts, support a "dedicated connection", which is literally just a new connection separate from the engine's connection. It usually has the same icon as the normal connect icon except with a gold arrow
