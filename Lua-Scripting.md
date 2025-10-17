@@ -84,8 +84,6 @@ And also, any network operation (i.e. reading or writing values, reading from fi
 
 # JRPC
 When JRPC2 is installed on your console, these functions allow you to make remote calls. Be really careful with what you do, of course. This is still a WIP, so testing and bug reports would be appreciated.
-> [!Note]
-> Remote procedure calls are not currently in the v1.1.8 release, only in the debug builds
 
 The functions are accessible via the `jrpc` global table.
 
