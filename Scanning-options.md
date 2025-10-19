@@ -64,6 +64,8 @@ The precedence of operators is the same as the C# language. This means parts of 
 |Conditional/Boolean OR  | `f \|\| p`                     |
 
 ## Compare Mode
+Compare mode is the default alternative to expressions, where you specify how to compare a value to the console value.
+
 Integer and Float types can be compared in a specific way:
 - Equals
 - Not Equals
@@ -73,6 +75,8 @@ Integer and Float types can be compared in a specific way:
 - Greater Than Or Equals
 - Between (shows two search query fields instead of 1)
 - NotBetween (shows two search query fields instead of 1)
+
+Strings can only be compared as equal. Byte arrays support wildcards but again can only be compared as equal.
 
 ### Comparison Order
 The console's value is the left comparand, and the search query is the right. Say you're searching for 23, and the engine read a value of 254, and the scan type is `LessThan`, the final comparison `254 < 23`, which equates to false, meaning no scan result is created for 254.
