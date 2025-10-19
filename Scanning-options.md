@@ -49,17 +49,19 @@ So just to clarify, an expression like `500` or `v || 1` or `!0` will always yie
 
 ## Operator precedence
 The precedence of operators is the same as the C# language, ordered highest to lowest:
-- Unary (+v, -v, !v, ~v)
-- Multiplicative (v*v, v/v, v%v)
-- Additive (v+v, v-v)
-- Binary Shifting (v << 1, v >> 1)
-- Relational (v<0, v<=0, v>0, v>=0
-- Equality (v==0, v!=0)
-- Bitwise AND (v & 0xFF)
-- Bitwise XOR (v ^ 0x7F)
-- Bitwise OR (v | 0x80)
-- Conditional/Boolean AND (v && f) (true when v and f are non-zero)
-- Conditional/Boolean OR (f || p) (true when first or previous are non-zero)
+|Category                | Operators                      |
+|------------------------|--------------------------------|
+|Unary                   | `+v, -v, !v, ~v`               |
+|Multiplicative          | `v * v, v / v, v % v`          |
+|Additive                | `v + v, v - v`                 |
+|Binary Shifting         | `v << 1, v >> 1`               |
+|Relational              | `v < 0, v <= 0, v > 0, v >= 0` |
+|Equality                | `v == 0, v != 0`               |
+|Bitwise AND             | `v & 0xFF`                     |
+|Bitwise XOR             | `v ^ 0x7F`                     |
+|Bitwise OR              | `v \| 0x80`                    |
+|Conditional/Boolean AND | `v && f`                       |
+|Conditional/Boolean OR  | `f \|\| p`                     |
 
 ## Compare Mode
 Integer and Float types can be compared in a specific way:
