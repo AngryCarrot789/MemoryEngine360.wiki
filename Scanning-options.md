@@ -17,6 +17,50 @@ Strings can be decoded in a specific encoding (e.g. UTF16), however, most string
 
 ByteArray is the byte/pattern scanning option (wildcard chars are completely optional!). You enter the bytes to search for in hexadecimal, and for wildcards, just type a single question mark. Each byte/wildcard token is separated by a whitespace. For example: `04 C6 ? CA FE ? ? 02`
 
+# Expression Mode
+> [!NOTE]
+> This is not in the release build yet. You must build from source to use it.
+
+This is an alternative to Compare Mode, togglable via the "Expr." button. The value field will be parsed as an expression, and if the computed value is non-zero, a result is added to the scan results list.
+
+Expressions have variables:
+- `v` is the value that was read from the console.
+- For next scans, `f` and `p` are the first and previous scan result values.
+
+They can also call functions, such as `sum(...)` which adds all of the parameters into a final value.
+
+The expression library treats boolean with the assumption that true is non-zero and false is zero, regardless of type (Int32, Float, etc.).
+So technically, if you just set the value field as `v`, then any value that isn't zero will be found as a scan result, because the effectively compiled code is:
+```cs
+if ((v) != 0)
+    // add scan result to UI
+```
+
+Conditional AND (`&&`) and OR (`||`) operators are slightly different from Bitwise AND (`&`) and OR (`|`) in that they convert the value into a boolean first.
+
+For example, the expression `(v > 0.0 && v < 1000.0) || (v != 50.5)` is effectively compiled as:
+```cs
+// Data type is float, so all values are floating point
+if (((v > 0.0F ? 1.0F : 0.0F) && (v < 1000.0F ? 1.0F : 0.0F)) != 0.0F || (v != 50.0F ? 1.0F : 0.0F) != 0.0F)
+    // add scan result to UI
+```
+
+So just to clarify, an expression like `500` or `v || 1` or `!0` will always yield true, and so you're literally just finding every single possible result based on your scan range.
+
+## Operator precedence
+The precedence of operators is the same as the C# language, ordered highest to lowest:
+- Unary (+v, -v, !v, ~v)
+- Multiplicative (v*v, v/v, v%v)
+- Additive (v+v, v-v)
+- Binary Shifting (v << 1, v >> 1)
+- Relational (v<0, v<=0, v>0, v>=0
+- Equality (v==0, v!=0)
+- Bitwise AND (v & 0xFF)
+- Bitwise XOR (v ^ 0x7F)
+- Bitwise OR (v | 0x80)
+- Conditional/Boolean AND (v && f) (true when v and f are non-zero)
+- Conditional/Boolean OR (f || p) (true when first or previous are non-zero)
+
 ## Compare Mode
 Integer and Float types can be compared in a specific way:
 - Equals
