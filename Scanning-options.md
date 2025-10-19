@@ -48,7 +48,7 @@ if (((v > 0.0F ? 1.0F : 0.0F) && (v < 1000.0F ? 1.0F : 0.0F)) != 0.0F || (v != 5
 So just to clarify, an expression like `500` or `v || 1` or `!0` will always yield true, and so you're literally just finding every single possible result based on your scan range.
 
 ## Operator precedence
-The precedence of operators is the same as the C# language, ordered highest to lowest:
+The precedence of operators is the same as the C# language. This means parts of the expression with higher-precedent operators are basically wrapped in brackets. `5 * 10 ^ 5 / 15 & 0x7 + 20` is parsed as `((5 * 10) ^ ((5 / 15) & (7 + 20)))`
 |Category                | Operators                      |
 |------------------------|--------------------------------|
 |Unary                   | `+v, -v, !v, ~v`               |
