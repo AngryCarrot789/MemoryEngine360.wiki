@@ -50,8 +50,8 @@ This is the order of API methods that are called into a plugin:
 
 - `OnCreated`: Invoked just after the constructor is invoked and the `PluginLoader` and `PluginFolder` are set.
 - `OnInitialize`: Register your commands and services here.
-- `RegisterConfigurations`: Register your persistent configs in here
 - `GetXamlResources`: Add the path of your .axaml files (relative to your plugin project) that should be loaded and added to the application's `MergedDictionaries` list
+- `RegisterConfigurations`: Register your persistent configs in here
 - `OnApplicationFullyLoaded`: Invoked when the application and plugins are fully initialized and application states are ready.
 - `OnApplicationExiting`: Invoked when the application is about to exit. This is called before persistent configs are saved, so here is where you can synchronize them with the application if you're not already doing it dynamically
 
