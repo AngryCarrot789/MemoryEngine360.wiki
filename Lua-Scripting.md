@@ -163,12 +163,12 @@ debug.add_breakpoint     (address : number|string)
 debug.remove_breakpoint  (address : number|string)
 
 -- Sets a hardware breakpoint that suspends the title execution when the memory section is referenced
-debug.set_data_breakpoint(address : number|string, type: DataBPType, size : number|string)
+debug.set_data_breakpoint(address : number|string, type: string, size : number|string)
     - `type` must be one of:
-        - `w` Break if address is written
-        - `rw` Break if address is read or written
-        - `exec` Break if the address is executed
-        - 'none' Remove data breakpoing
+        - `"w"` Break if address is written
+        - `"rw"` Break if address is read or written
+        - `"exec"` Break if the address is executed
+        - '"none"' Remove data breakpoing
     - `size` must be 1, 2 or 4
 
 -- Increment thread suspend counter. Non-zero means thread is suspended
