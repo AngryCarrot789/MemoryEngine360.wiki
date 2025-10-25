@@ -152,22 +152,34 @@ jrpc.callin_vm_sys(returnType : rcptype, module : string, ordinal : number|strin
 For more info on `rpctype`, see [RPCType](#return-value-rcptype)
 
 # Debug functions
-> These are currently only available in the debug build of MemoryEngine360
+> [!NOTE]
+> These are currently only available in the debug build of MemoryEngine360. 
+>
+> Also, I cannot confirm breakpoints work on my Falcon, so perhaps they only work on actual devkit consoles or require additional software.
 
-The `DBPType` can be one of: 
-- `w` Break on write
-- `rw` Break on ReadWrite (unsure if read and, or read or)
-- `exec`
-- `hwexec`
+The `DataBPType` can be one of: 
+
 
 ```lua             
-debug.add_breakpoint         (address : number|string)
-debug.add_data_breakpoint    (address : number|string, type: DBPType, size : number|string)
-debug.remove_breakpoint      (address : number|string)
-debug.remove_data_breakpoint (address : number|string, type: DBPType, size : number|string)
-debug.incr_suspend           (threadId : number|string)
-debug.decr_suspend           (threadId : number|string)
-debug.find_functions         (addresses... : number|string)
+debug.add_breakpoint     (address : number|string)
+debug.remove_breakpoint  (address : number|string)
+
+-- Sets a hardware breakpoint that suspends the title execution when the memory section is referenced
+debug.set_data_breakpoint(address : number|string, type: DataBPType, size : number|string)
+    - `type` must be one of:
+        - `w` Break if address is written
+        - `rw` Break if address is read or written
+        - `exec` Break if the address is executed
+        - 'none' Remove data breakpoing
+    - `size` must be 1, 2 or 4
+
+-- Increment thread suspend counter. Non-zero means thread is suspended
+debug.incr_suspend       (threadId : number|string)
+
+-- Decrease thread suspend counter. Zero means thread can run
+debug.decr_suspend       (threadId : number|string)
+
+debug.find_functions     (addresses... : number|string)
     Returns a table of tables, where each sub tables contains the keys:
       - `"module" : string`
       - `"address" : number`
