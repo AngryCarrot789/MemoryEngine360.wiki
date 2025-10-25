@@ -151,6 +151,30 @@ jrpc.callin_vm_sys(returnType : rcptype, module : string, ordinal : number|strin
 ```
 For more info on `rpctype`, see [RPCType](#return-value-rcptype)
 
+# Debug functions
+> These are currently only available in the debug build of MemoryEngine360
+
+The `DBPType` can be one of: 
+- `w` Break on write
+- `rw` Break on ReadWrite (unsure if read and, or read or)
+- `exec`
+- `hwexec`
+
+```lua             
+debug.add_breakpoint         (address : number|string)
+debug.add_data_breakpoint    (address : number|string, type: DBPType, size : number|string)
+debug.remove_breakpoint      (address : number|string)
+debug.remove_data_breakpoint (address : number|string, type: DBPType, size : number|string)
+debug.incr_suspend           (threadId : number|string)
+debug.decr_suspend           (threadId : number|string)
+debug.find_functions         (addresses... : number|string)
+    Returns a table of tables, where each sub tables contains the keys:
+      - `"module" : string`
+      - `"address" : number`
+      - `"size" : number`
+      - `"unwind_info" : number` (but this may be changed in the future)
+```
+
 # XNotifyLogo Types
 For notifications, this is a list of supported icon types (XNotifyLogo):
 - XBOX_LOGO
