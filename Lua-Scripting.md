@@ -161,16 +161,20 @@ For more info on `rpctype`, see [RPCType](#return-value-rcptype)
 ```lua             
 debug.add_breakpoint(address : number|string)
 debug.remove_breakpoint(address : number|string)
+```
 
+```lua
 -- Sets a hardware breakpoint that suspends the title execution when the memory section is referenced
 debug.set_data_breakpoint(address : number|string, type: string, size : number|string)
-    - `type` must be one of:
-        - "w": Break if address is written
-        - "rw": Break if address is read or written
-        - "exec": Break if the address is executed
-        - "none": Remove data breakpoing
-    - `size` must be 1, 2 or 4
+```
+- `type` must be one of:
+  - "w": Break if address is written
+  - "rw": Break if address is read or written
+  - "exec": Break if the address is executed
+  - "none": Remove data breakpoint
+- `size` must be 1, 2 or 4
 
+```lua
 -- Increment thread suspend counter. Non-zero means thread is suspended
 debug.incr_suspend(threadId : number|string)
 
