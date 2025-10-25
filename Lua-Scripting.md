@@ -159,30 +159,30 @@ For more info on `rpctype`, see [RPCType](#return-value-rcptype)
 > Breakpoints do not work on my Falcon, so perhaps they only work on actual devkit consoles or require additional software.
 
 ```lua             
-debug.add_breakpoint     (address : number|string)
-debug.remove_breakpoint  (address : number|string)
+debug.add_breakpoint(address : number|string)
+debug.remove_breakpoint(address : number|string)
 
 -- Sets a hardware breakpoint that suspends the title execution when the memory section is referenced
 debug.set_data_breakpoint(address : number|string, type: string, size : number|string)
     - `type` must be one of:
-        - `"w"` Break if address is written
-        - `"rw"` Break if address is read or written
-        - `"exec"` Break if the address is executed
-        - '"none"' Remove data breakpoing
+        - "w": Break if address is written
+        - "rw": Break if address is read or written
+        - "exec": Break if the address is executed
+        - "none": Remove data breakpoing
     - `size` must be 1, 2 or 4
 
 -- Increment thread suspend counter. Non-zero means thread is suspended
-debug.incr_suspend       (threadId : number|string)
+debug.incr_suspend(threadId : number|string)
 
 -- Decrease thread suspend counter. Zero means thread can run
-debug.decr_suspend       (threadId : number|string)
+debug.decr_suspend(threadId : number|string)
 
-debug.find_functions     (addresses... : number|string)
+debug.find_functions(addresses... : number|string)
     Returns a table of tables, where each sub tables contains the keys:
-      - `"module" : string`
-      - `"address" : number`
-      - `"size" : number`
-      - `"unwind_info" : number` (but this may be changed in the future)
+      - "module" : string
+      - "address" : number
+      - "size" : number
+      - "unwind_info" : number (but this may be changed in the future)
 ```
 
 # XNotifyLogo Types
