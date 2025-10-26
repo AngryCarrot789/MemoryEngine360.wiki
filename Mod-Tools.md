@@ -45,19 +45,22 @@ set_press_function(callback : function)
 
 -- Sets the function that is called in a loop while the user has left-click pressed.
 -- The 'delta' parameter is the amount of time since the callback was last called, in seconds. 
--- Note! Do not create your own loop inside of this, because the outer loop will pump any queued messages automatically.
--- If you need a loop, call `pump.try_run_messages()` often
 set_holding_function(callback : function(delta : number) -> boolean)
 
 -- Sets the button's text
 set_text(text : string)
 ```
 
-> [!NOTE] 
-> The holding function is provided the delta time between each callback invocation. On the first run, it will be very very small. 
-> You should use this if you need to, for example, increase a float on the console at a fixed rate (e.g. 25.0 per second).
->
-> Example: `engine.writenumber(addr, "float", 25.0 * delta)`
+The holding function is provided the delta time between each callback invocation. On the first run, it will be very very small. 
+
+You should use this if you need to, for example, increase a float on the console at a fixed rate (e.g. 25.0 per second).
+
+Example: `engine.writenumber(addr, "float", 25.0 * delta)`
+
+In the demo script at the bottom of the page, the text increments by 3000 per second on a modern PC. This is because setting the text requires posting a message to the UI dispatcher to set the text, because the caller is the lua thread. If you only used lua code and no network operations, it would run as fast as the lua virtual machine can execute, which is significantly faster than 3000 times per second.
+
+> [!WARNING]
+> Do not create your own loop inside of this, because the outer loop will pump any queued messages automatically. If you need a loop, call `pump.try_run_messages()` often
 
 ### Text Block functions
 ```lua
