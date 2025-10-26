@@ -6,10 +6,10 @@ Mod tools are similar to scripts except they can create GUIs.
 
 ```lua
 -- These 4 functions return a table that represent the GUI element.
-gui.create_dockpanel(lastChildFill : boolean) : table
-gui.create_stackpanel(isVertical : boolean)   : table
-gui.create_button(text : string)              : table
-gui.create_text(text : string)                : table
+gui.create_dockpanel(lastChildFill : boolean) -> table
+gui.create_stackpanel(isVertical : boolean)   -> table
+gui.create_button(text : string)              -> table
+gui.create_text(text : string)                -> table
 
 -- Sets the GUI's root panel to draw
 gui.set_root_panel(panel : table)
@@ -45,15 +45,19 @@ set_press_function(callback : function)
 
 -- Sets the function that is called in a loop while the user has left-click pressed.
 -- The 'delta' parameter is the amount of time since the callback was last called, in seconds. 
---   You should use this if you need to, for example, increasing a floating point number on the console at 
---   a fixed rate (e.g. 25.0 per second).
---   E.g.: engine.writenumber(addr, "float", 25.0 * delta)
--- 
-set_holding_function(callback : function(delta : number))
+-- Note! Do not create your own loop inside of this, because the outer loop will pump any queued messages automatically.
+-- If you need a loop, call `pump.try_run_messages()` often
+set_holding_function(callback : function(delta : number) -> boolean)
 
 -- Sets the button's text
 set_text(text : string)
 ```
+
+> [!NOTE] 
+> The holding function is provided the delta time between each callback invocation. On the first run, it will be very very small. 
+> You should use this if you need to, for example, increase a float on the console at a fixed rate (e.g. 25.0 per second).
+>
+> Example: `engine.writenumber(addr, "float", 25.0 * delta)`
 
 ### Text Block functions
 ```lua
