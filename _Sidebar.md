@@ -12,6 +12,7 @@
     + [Pointer Scanning](Pointer-Scanning)
     + [File Explorer](File-Explorer)
     + [Lua Scripting](Lua-Scripting)
+    + [Mod Tools](Mod-Tools)
   * Preferences/App Settings
     + [Keymap](App-Settings-Keymap)
     + [Themes](App-Settings-Themes)
