@@ -258,3 +258,25 @@ For notifications, this is a list of supported icon types (XNotifyLogo):
 - PLAYER_UNMUTED
 - FLASHING_CHAT_SYMBOL
 - UPDATING
+
+# Standard Lua Tables and Functions
+The standard string, table and math functions and constants are available. Most OS functions are removed, except for "clock", "date" and "time".
+
+Most global functions remain, with an additional being "sleep" which sleeps for X number of seconds.
+
+## Table `bit32`
+If you wish to use bitwise operations:
+- `arshift(a, b)` -> `return b < 0 ? (a << -b) : (a >> b)`
+- `band(...)`     -> `return n1 & n2 & nX...`
+- `bnot(x)`       -> `return ~x`
+- `bor(...)`      -> `return n1 | n2 | n...`
+- `btest(...)`    -> `return band(...) != 0`
+- `bxor(...)`    -> `return n1 ^ n2 ^ n...`
+- `extract(v, field, width = 1)` -> `return (v >> field) & ((1 << width) - 1)`
+- `lrotate(a, b)`
+- `lshift(a, b)`
+- `replace(a, b, c, d = 1)`
+- `rrotate(a, b)`
+- `rshift(a, b)`
+
+If you want to format a number as a hex string: `print(string.format("%x", bit32.bor(0x1000, 0x1)))` will print "1001"
