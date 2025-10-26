@@ -8,6 +8,7 @@ Mod tools are similar to scripts except they can create GUIs.
 -- These 4 functions return a table that represent the GUI element.
 gui.create_dockpanel(lastChildFill : boolean) -> table
 gui.create_stackpanel(isVertical : boolean)   -> table
+gui.create_gridpanel()                        -> table
 gui.create_button(text : string)              -> table
 gui.create_text(text : string)                -> table
 
@@ -22,6 +23,22 @@ set_align_h(align : string)
 
 -- Vertically aligns this element relative to the parent. Can be "stretch", "top", "center" or "bottom"
 set_align_v(align : string)
+```
+
+### GridPanel functions
+```lua
+-- Note: Row and column indices are zero-based and cannot be negative
+--       RowSpan and ColumnSpan must be >= 1
+add(row : number, column : number, element : table)
+add(row : number, column : number, rowSpan : number, columnSpan : number, element : table)
+```
+
+```lua
+-- Adds a row with the given format. E.g. "25", "3*", "Auto"
+add_row(layout: string)
+
+-- Adds a column with the given format. E.g. "25", "3*", "Auto"
+add_column(layout: string)
 ```
 
 ### DockPanel functions
@@ -68,7 +85,9 @@ In the demo script at the bottom of the page, the text increments by 3000 per se
 set_text(text : string)
 ```
 
-## Example
+# Examples
+
+This is a demo of UI layout
 
 ```lua
 press_btn_counter = 0
@@ -137,4 +156,70 @@ end
 ```
 
 ![](https://github.com/user-attachments/assets/bd95694d-c375-45d9-8500-ab394dc33fe7)
+
+## MW2
+Here is a small script to move the player around using 4 buttons:
+```lua
+local tb_x = gui.create_text("Pos X: ???");
+local tb_y = gui.create_text("Pos Y: ???");
+
+local grid = gui.create_gridpanel()
+grid:add_row("40")
+grid:add_row("40")
+grid:add_row("40")
+grid:add_column("40")
+grid:add_column("40")
+grid:add_column("40")
+
+local btn_fwd = gui.create_button("+Y");
+local btn_lft = gui.create_button("-X");
+local btn_rht = gui.create_button("+X");
+local btn_bck = gui.create_button("-Y");
+
+btn_fwd:set_holding_function(function (delta)
+    local num = engine.readnumber(0x830CBFA0, "float") + (100 * delta)
+    engine.writenumber(0x830CBFA0, "float", num)
+    tb_y:set_text("Pos Y: " .. tostring(num))
+end)
+
+btn_lft:set_holding_function(function (delta)
+    local num = engine.readnumber(0x830CBF9C, "float") - (100 * delta)
+    engine.writenumber(0x830CBF9C, "float", num)
+    tb_x:set_text("Pos X: " .. tostring(num))
+end)
+
+btn_rht:set_holding_function(function (delta)
+    local num = engine.readnumber(0x830CBF9C, "float") + (100 * delta)
+    engine.writenumber(0x830CBF9C, "float", num)
+    tb_x:set_text("Pos X: " .. tostring(num))
+end)
+
+btn_bck:set_holding_function(function (delta)
+    local num = engine.readnumber(0x830CBFA0, "float") - (100 * delta)
+    engine.writenumber(0x830CBFA0, "float", num)
+    tb_y:set_text("Pos Y: " .. tostring(num))
+end)
+
+grid:add(0, 1, btn_fwd)
+grid:add(1, 0, btn_lft)
+grid:add(1, 2, btn_rht)
+grid:add(2, 1, btn_bck)
+
+local stack = gui.create_stackpanel(true)
+stack:add(grid)
+stack:add(tb_x)
+stack:add(tb_y)
+
+-- assign root panel to the GUI
+gui.set_root_panel(stack)
+
+-- the important part. In order for button clicks to work, 
+-- pump.run_messages() must be called often
+while true do 
+    pump.run_messages()
+end
+```
+
+![](https://github.com/user-attachments/assets/a1cdb3fc-525b-415d-9e5c-c95861ddc03a)
+
 
