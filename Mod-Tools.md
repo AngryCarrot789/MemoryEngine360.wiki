@@ -1,6 +1,6 @@
 > WIP, not in release builds yet
 
-Mod tools are similar to scripts except they can create GUIs.
+Mod tools are similar to scripts except they can create GUIs. Accessible via the Mod Tools sub menu in the Tools menu
 
 ## Functions
 
