@@ -30,15 +30,16 @@ Expressions have variables:
 - `v` is the value that was read from the console.
 - For next scans, `f` and `p` are the first and previous scan result values.
 
-They can also call functions, such as `sum(...)` which adds all of the parameters into a final value.
+They can also call functions, such as `sum(...)` (which adds all of the parameters into a final value).
 
-The expression library treats boolean with the assumption that true is non-zero and false is zero, regardless of type (Int32, Float, etc.).
-So technically, if you just set the value field as `v`, then any value that isn't zero will be found as a scan result, because the effectively compiled code is:
+The expression library treats booleans with the assumption that true is non-zero and false is zero, regardless of type (Int32, Float, etc.).
+So technically, if you just set the expression as `v`, then any value that isn't zero will be found as a scan result, because the effectively compiled code is:
 ```cs
 if ((v) != 0)
     // add scan result to UI
 ```
 
+## Conditional Operators
 Conditional AND (`&&`) and OR (`||`) operators are slightly different from Bitwise AND (`&`) and OR (`|`) in that they convert the value into a boolean first.
 
 For example, the expression `(v > 0.0 && v < 1000.0) || (v != 50.5)` is effectively compiled as:
