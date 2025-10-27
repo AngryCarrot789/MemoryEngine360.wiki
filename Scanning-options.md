@@ -21,6 +21,9 @@ ByteArray is the byte/pattern scanning option (wildcard chars are completely opt
 > [!NOTE]
 > This is not in the release build yet. You must build from source to use it.
 
+> [!NOTE]
+> Also note, if you get `NaN` results, add `v == v` to your expression.
+
 This is an alternative to Compare Mode, togglable via the "Expr." button. The value field will be parsed as an expression, and if the computed value is non-zero, a result is added to the scan results list.
 
 Expressions have variables:
