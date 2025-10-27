@@ -26,18 +26,19 @@ set_align_v(align : string)
 ```
 
 ### GridPanel functions
+All column/row parameters pass column first and row next, so that it behaves like X and Y coordinates
 ```lua
 -- Note: Row and column indices are zero-based and cannot be negative
 --       RowSpan and ColumnSpan must be >= 1
-add(row : number, column : number, element : table)
-add(row : number, column : number, rowSpan : number, columnSpan : number, element : table)
+add(column : number, row : number, element : table)
+add(column : number, row : number, columnSpan : number, rowSpan : number, element : table)
 ```
 
 ```lua
--- Adds a row with the given format. E.g. "25", "3*", "Auto"
+-- Adds a row with the given format for the pixel height. E.g. "25", "3*", "Auto"
 add_row(layout: string)
 
--- Adds a column with the given format. E.g. "25", "3*", "Auto"
+-- Adds a column with the given format for the pixel width. E.g. "25", "3*", "Auto"
 add_column(layout: string)
 ```
 
@@ -200,10 +201,10 @@ btn_bck:set_holding_function(function (delta)
     tb_y:set_text("Pos Y: " .. tostring(num))
 end)
 
-grid:add(0, 1, btn_fwd)
-grid:add(1, 0, btn_lft)
-grid:add(1, 2, btn_rht)
-grid:add(2, 1, btn_bck)
+grid:add(1, 0, btn_fwd)
+grid:add(0, 1, btn_lft)
+grid:add(2, 1, btn_rht)
+grid:add(1, 2, btn_bck)
 
 local stack = gui.create_stackpanel(true)
 stack:add(grid)
