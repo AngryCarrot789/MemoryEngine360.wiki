@@ -14,6 +14,17 @@ gui.create_text(text : string)                -> table
 
 -- Sets the GUI's root panel to draw
 gui.set_root_panel(panel : table)
+
+-- Blocks until there's pending messages queued on the lua thread, then processes them, and returns.
+-- For example, when the user presses a button, it dispatches a click event to the lua thread,
+-- then this method will process that press event (which starts an internal loop until the click
+-- release event is sent, and this inner loop calls the equivalent of pump.try_run_messages())
+pump.run_messages()
+
+-- Processes any pending messages queued on the lua thread, or returns if the queue is empty.
+-- This is the same as `pump.run_messages()` except doesn't block if the queue is empty.
+-- Note, this may block anyway (e.g. pressing a button which has a holding function set)
+pump.try_run_messages()
 ```
 
 ### Functions for all GUI elements
