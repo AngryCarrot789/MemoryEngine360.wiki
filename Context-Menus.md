@@ -12,9 +12,6 @@ Context Menus also support a caption, and header-based separators
 # Entries
 Context registries contain a list of group objects keyed by name with support for a "weight". This gives some control order the ordering of menu items in case a plugin wants to access known groups and insert their commands into a suitable location. A better API is probably needed.
 
-Entries are the actual menu item models, which are represented as the `IContextObject` interface.
-`IContextEntry` is for actual menu items, but things like separators and captions just use IContextObject
-
 Currently, there's only 2 types of groups:
 
 - Static groups, which contain a list of entry instances.
