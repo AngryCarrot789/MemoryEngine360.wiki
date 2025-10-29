@@ -1,6 +1,8 @@
 > WIP, not in release builds yet
 
-Mod tools are similar to scripts except they can create GUIs. Accessible via the Mod Tools sub menu in the Tools menu
+Mod tools are similar to scripts except they can create GUIs. Accessible via the Mod Tools sub menu in the Tools menu.
+
+Mod tools support all the functions that scripts support (e.g. `engine.readnumber()` and `jrpc.callvoidat()`)
 
 ## Functions
 
