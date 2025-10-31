@@ -12,9 +12,6 @@ Click `File > Connect to console...` or press `CTRL+O`. It will open up a dialog
 
 - PS3 CCAPI uses the CCAPI library to read/write memory values. You must download `CCAPI.dll` manually and place it in the same folder as `MemoryEngine360.exe`. However, when you try to connect it will open a link to **enstoneworld.com** to download the latest supported version, and then prompt you to specify the location of the .rar file. It will then be automatically unzipped and `CCAPI.dll` will be placed in the same folder as `MemoryEngine360.exe`
 
-> [!NOTE]
-> PS3 CCAPI is still WIP and is only available in the debug builds. Basic read/write operations are supported.
-
 There's also a debug connection called "Test", that either does nothing, or throws an IO or timeout exception when attempting to read/write. This is used to ensure errors are handled properly
 
 > Memory Engine is designed to be pretty flexible. It allows you to register custom connections, like with PS3 CCAPI. So feel free to try writing one for yourself! See [MemEngine360.Xbox360XBDM](https://github.com/AngryCarrot789/MemoryEngine360/tree/master/MemEngine360.Xbox360XBDM) for examples.
