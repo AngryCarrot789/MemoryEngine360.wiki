@@ -19,16 +19,13 @@ ByteArray is the byte/pattern scanning option (wildcard chars are completely opt
 
 # Expression Mode
 > [!NOTE]
-> This is not in the release build yet. You must build from source to use it.
-
-> [!NOTE]
-> Also note, if you get `NaN` results, add `v == v` to your expression.
+> Note, if you get `NaN` results, add `v == v` to your expression.
 
 This is an alternative to Compare Mode, togglable via the "Expr." button. The value field will be parsed as an expression, and if the computed value is non-zero, a result is added to the scan results list.
 
 Expressions have variables:
 - `v` is the value that was read from the console.
-- For next scans, `f` and `p` are the first and previous scan result values.
+- For next scans, `first` and `prev` are the first and previous scan result values.
 
 They can also call functions, such as `sum(...)` (which adds all of the parameters into a final value).
 
@@ -64,8 +61,8 @@ The precedence of operators is the same as the C# language. This means parts of 
 |Bitwise AND             | `v & 0xFF`                     |
 |Bitwise XOR             | `v ^ 0x7F`                     |
 |Bitwise OR              | `v \| 0x80`                    |
-|Conditional/Boolean AND | `v && f`                       |
-|Conditional/Boolean OR  | `f \|\| p`                     |
+|Conditional/Boolean AND | `v && first`                   |
+|Conditional/Boolean OR  | `first \|\| prev`              |
 
 ## Compare Mode
 Compare mode is the default alternative to expressions, where you specify how to compare a value to the console value.
