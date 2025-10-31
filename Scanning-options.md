@@ -64,7 +64,7 @@ The precedence of operators is the same as the C# language. This means parts of 
 |Conditional/Boolean AND | `v && first`                   |
 |Conditional/Boolean OR  | `first \|\| prev`              |
 
-## Compare Mode
+# Compare Mode
 Compare mode is the default alternative to expressions, where you specify how to compare a value to the console value.
 
 Integer and Float types can be compared in a specific way:
@@ -79,12 +79,12 @@ Integer and Float types can be compared in a specific way:
 
 Strings can only be compared as equal. Byte arrays support wildcards but again can only be compared as equal.
 
-### Comparison Order
+## Comparison Order
 The console's value is the left comparand, and the search query is the right. Say you're searching for 23, and the engine read a value of 254, and the scan type is `LessThan`, the final comparison `254 < 23`, which equates to false, meaning no scan result is created for 254.
 
 If the scan type is `Between`, and your Min/Max query is 40 to 70, and the scanning engine has read a value of 55, the final comparison is `55 >= 40 && 55 <= 70`, which equates to true, so you'll get a scan result.
 
-## Float Truncation
+# Float Truncation
 Floats have post-processing after being read from the console.
 
 - Truncating to query means removing decimal places up to the amount present in the query. So if you search for `23.456` and the value read from the console is `23.456924`, the console's value gets truncated to `23.456`. 
