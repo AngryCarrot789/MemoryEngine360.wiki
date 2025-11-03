@@ -40,14 +40,14 @@ The `engine` table contains the functions for network operations. The list of av
 - `writebytes(address : string|number, bytes : table|string)`
   
   The 'bytes' argument can be either an array table of numbers or a comma-separated string of numbers: `{0, 1, 2, 255}` or `"0,1, 2,255"`
-- `setfrozen(freeze : boolean) : boolean`
+- `setfrozen(freeze : boolean) -> boolean`
 
-  The return value is whether the frozen state was changed. E.g. if already frozen, it returns false.
+  The return value is whether the frozen state was changed. E.g. if freezing when already frozen, this returns false.
   ```lua
   local didFreeze = engine.setfrozen(true)
   local didUnFreeze = engine.setfrozen(false)
   ```
-- `isfrozen() : boolean`
+- `isfrozen() -> boolean`
 - `sendnotification(icon : string, message : string?)`
   
   The [XNotifyLogo Types](#xnotifylogo-types) section contains a list of available logo types. The message is optional, and some icons do not use the message.
@@ -55,14 +55,14 @@ The `engine` table contains the functions for network operations. The list of av
   ```lua
   engine.sendnotification("GAMERTAG_SENT_YOU_A_MESSAGE", "CooLGamer")
   ```
-- `drivelist() : array[name]` (as in, returns an "array" table containing each drive name)
+- `drivelist() -> array[name]` (as in, returns an "array" table containing each drive name)
   ```lua
   local things = engine.drivelist()
   for i, drive in pairs(things) do
       print(drive)
   end
   ```
-- `getfiles(path : string, includeFiles : boolean, includeDirs : boolean) : array[name]`
+- `getfiles(path : string, includeFiles : boolean, includeDirs : boolean) -> array[name]`
   
   Returns an "array" table of files and folders, where each value in the table is the **name** (relative to the given path). 
 
@@ -73,7 +73,7 @@ The `engine` table contains the functions for network operations. The list of av
 - `launchfile(path : string)`
 - `movefile(oldPath : string, newPath : string)`
 - `mkdir(dirPath : string)`
-- `pathseparator() : string`
+- `pathseparator() -> string`
 
 Functions that take an address must be either a number or a string. For strings, prefix with `"0x"` to parse as hexadecimal.
 
@@ -138,20 +138,20 @@ jrpc.callvoidat_vm(address : number|string, args...)
 jrpc.callvoidat_sys(address : number|string, args...)
 jrpc.callvoidat_vm_sys(address : number|string, args...)
 
-jrpc.callat(returnType : rcptype, address : number|string, args...)
-jrpc.callat_vm(returnType : rcptype, address : number|string, args...)
-jrpc.callat_sys(returnType : rcptype, address : number|string, args...)
-jrpc.callat_vm_sys(returnType : rcptype, address : number|string, args...)
+jrpc.callat(returnType : rcptype, address : number|string, args...) -> value
+jrpc.callat_vm(returnType : rcptype, address : number|string, args...) -> value
+jrpc.callat_sys(returnType : rcptype, address : number|string, args...) -> value
+jrpc.callat_vm_sys(returnType : rcptype, address : number|string, args...) -> value
 
 jrpc.callvoidin(module : string, ordinal : number|string, args...)
 jrpc.callvoidin_vm(module : string, ordinal : number|string, args...)
 jrpc.callvoidin_sys(module : string, ordinal : number|string, args...)
 jrpc.callvoidin_vm_sys(module : string, ordinal : number|string, args...)
 
-jrpc.callin(returnType : rcptype, module : string, ordinal : number|string, args...)
-jrpc.callin_vm(returnType : rcptype, module : string, ordinal : number|string, args...)
-jrpc.callin_sys(returnType : rcptype, module : string, ordinal : number|string, args...)
-jrpc.callin_vm_sys(returnType : rcptype, module : string, ordinal : number|string, args...)
+jrpc.callin(returnType : rcptype, module : string, ordinal : number|string, args...) -> value
+jrpc.callin_vm(returnType : rcptype, module : string, ordinal : number|string, args...) -> value
+jrpc.callin_sys(returnType : rcptype, module : string, ordinal : number|string, args...) -> value
+jrpc.callin_vm_sys(returnType : rcptype, module : string, ordinal : number|string, args...) -> value
 ```
 For more info on `rpctype`, see [RPCType](#return-value-rcptype)
 
@@ -185,7 +185,7 @@ debug.incr_suspend(threadId : number|string)
 -- Decrease thread suspend counter. Zero means thread can run
 debug.decr_suspend(threadId : number|string)
 
-debug.find_functions(addresses... : number|string)
+debug.find_functions(addresses... : number|string) -> table
     Returns a table of tables, where each sub tables contains the keys:
       - "module" : string
       - "address" : number
