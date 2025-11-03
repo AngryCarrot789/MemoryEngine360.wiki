@@ -243,4 +243,52 @@ end
 
 ![](https://github.com/user-attachments/assets/a1cdb3fc-525b-415d-9e5c-c95861ddc03a)
 
+## Temperature Display
+```lua
+function GetTemperature(sensorType)
+    if sensorType < 0 or sensorType > 3 then
+        error("Sensor type must be 0, 1, 2, or 3")
+    end
+    
+    local addr_HalSendSMCMessage = jrpc.getprocaddress("xboxkrnl.exe", 0x29)
+
+    -- XamSwapDiscPatchAddress + 0x3000
+    local addr_XamBuffer = jrpc.getprocaddress("xam.xex", 0xA29) + 12288
+    
+    local smcMsg = "7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
+    jrpc.callat("int", addr_HalSendSMCMessage, {"byte[]", smcMsg}, {"int", addr_XamBuffer})
+
+    local data = engine.readbytes(addr_XamBuffer, 12)
+    local lo = data[sensorType * 2 + 2]
+    local hi = data[sensorType * 2 + 3]
+    return bit32.bor(lo, bit32.lshift(hi, 8)) / 256.0
+end
+
+s_CpuLabel = gui.create_text("CPU: ? c")
+s_GpuLabel = gui.create_text("GPU: ? c")
+s_MemLabel = gui.create_text("MEMORY: ? c")
+s_BrdLabel = gui.create_text("CHASSIS: ? c")
+
+function UpdateTemps()
+    s_CpuLabel:set_text("CPU: " .. GetTemperature(0) .. "c")
+    s_GpuLabel:set_text("GPU: " .. GetTemperature(1) .. "c")
+    s_MemLabel:set_text("MEMORY: " .. GetTemperature(2) .. "c")
+    s_BrdLabel:set_text("CHASSIS: " .. GetTemperature(3) .. "c")
+end
+
+local stack = gui.create_stackpanel(true)
+stack:add(s_CpuLabel)
+stack:add(s_GpuLabel)
+stack:add(s_MemLabel)
+stack:add(s_BrdLabel)
+
+gui.set_root_panel(stack)
+
+gui.create_timer(1, UpdateTemps)
+while (true) do
+   pump.run_messages() 
+end
+```
+
+![](https://github.com/user-attachments/assets/4430ca72-a63e-4a3f-9d7d-906601b878e4)
 
