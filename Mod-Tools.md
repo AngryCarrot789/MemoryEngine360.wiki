@@ -27,6 +27,15 @@ pump.run_messages()
 pump.try_run_messages()
 ```
 
+### Timers
+```lua
+-- Creates a timer that invokes the callback function at the specified interval (in seconds). The interval is also the delay for invoking the callback for the first time (aka due time)
+gui.create_timer(interval : number, callback : function) -> TimerObject
+
+-- Destroys the timer returned by create_timer, which stops the callback from being invoked.
+gui.destroy_timer(timer : TimerObject)
+```
+
 ### Functions for all GUI elements
 ```lua
 -- Horizontally aligns this element relative to the parent. Can be "stretch", "left", "center" or "right"
