@@ -32,10 +32,14 @@ end
 # Engine Functions
 
 The `engine` table contains the functions for network operations. The list of available methods:
-- `readnumber(address : string|number, type : string) : number`
+- `readnumber(address : string|number, type : string) -> number`
 - `writenumber(address : string|number, type : string, value : number)`
-- `readstring(address : string|number, length : number) : string`
+- `readstring(address : string|number, length : number) -> string`
 - `writestring(address : string|number, value : string)`
+- `readbytes(address : string|number, count : number) -> table`
+- `writebytes(address : string|number, bytes : table|string)`
+  
+  The 'bytes' argument can be either an array table of numbers or a comma-separated string of numbers: `{0, 1, 2, 255}` or `"0,1, 2,255"`
 - `setfrozen(freeze : boolean) : boolean`
 
   The return value is whether the frozen state was changed. E.g. if already frozen, it returns false.
