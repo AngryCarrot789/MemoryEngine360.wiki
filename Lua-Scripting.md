@@ -127,7 +127,7 @@ jrpc.callvoidat("0x822CB3E8", {"int", "0x3FA"}, {"string", "rank_prestige10"})
 
 ## Available Functions
 ```lua
-jrpc.getprocaddress(module : string, ordinal : number|string)
+engine.getprocaddress(module : string, ordinal : number|string)
 
 jrpc.callvoidat(address : number|string, args...)
 jrpc.callvoidat_vm(address : number|string, args...)
