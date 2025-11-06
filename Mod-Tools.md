@@ -84,7 +84,8 @@ set_press_function(callback : function)
 
 -- Sets the function that is called in a loop while the user has left-click pressed.
 -- The 'delta' parameter is the amount of time since the callback was last called, in seconds. 
-set_holding_function(callback : function(delta : number) -> boolean)
+-- Remarks about the callback's return value: When no value is available or it returns false, the loop continues. When true, it breaks the loop (as if the user released their LMB). Return nothing or false to truly loop until the user stops pressing.
+set_holding_function(callback : function(delta : number) -> boolean?)
 
 -- Sets the button's text
 set_text(text : string)
