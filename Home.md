@@ -13,14 +13,16 @@ To use for an xbox 360, you will need XBDM (Xbox Debug Monitor) installed as a p
 
 ## Connecting to a console
 
-Press `CTLR + O` or click `File` > `Connect to console...`. Select **Xbox 360 (XBDM)**, which is the recommended default connection for XB360, and click `Connect`. 
+In the app, press `CTLR + O` (or click `File` > `Connect to console...`). Select **Xbox 360 (XBDM)**, which is the recommended default connection for XB360, and click `Connect`. 
 
-![image](https://github.com/user-attachments/assets/93603198-8803-4d15-8974-52b4c7f36756)
+![image](https://github.com/user-attachments/assets/3c8240b1-47e8-4df0-8f7f-05b1b59c11aa)
 
 From there, enter a value in the search query, select your Data Type and click First Scan. There's still lots of options to configure if you need more advanced scans.
 
-## Configure scanning options
-Set `Data Type` to the type of value you want to search for. All integer types are signed, except for `byte`.
+# Configure scanning options
+![](https://github.com/user-attachments/assets/138231fe-d38f-4aab-9d23-a617fa73c380)
+
+Set `Data Type` to the type of value you want to search for. All integer types are signed, except for `byte`. Toggle the `"Unsigned"` check box to make all integers unsigned.
 
 When searching for numbers, adjust `Compare Mode` to fit your scan. For example:
 - `Equals` matches if the console value equals the search query
@@ -30,28 +32,31 @@ When searching for numbers, adjust `Compare Mode` to fit your scan. For example:
 
 You can specify the string encoding type. The default is ASCII, since most strings will be using that.
 
-### Pattern Scanning
+## Pattern Scanning
 
 The `ByteArray` data type is the pattern scanning type. Wildcard characters are supported using a single '?' character. 
 
 For example, when searching for `FF ? ? C7 ? F2`, you may find the address of `FF A2 00 C7 6B F2`, `FF 4A 10 C7 2F F2`, etc.
 
-### Additional Options
+## Additional Options
 
-Here you can specify a start address and also how many bytes you want to process. By default, the start is 0x82600000, which is where most games start at, and the length is `0x1000000` (which is 16MB).
+![image](https://github.com/user-attachments/assets/045be4bb-27c5-49fe-b79f-945ed674adf6)
+
+Here you can specify a start address and how many bytes you want to read. 
+
+By default, the start is `0x82600000`, which is where most games' dynamic/heap memory is. The default length is `0x1000000` (which is 16MB).
 
 `Alignment` is the value added to the address after each iteration of scanning a value. If you search at `0x82600000` and the alignment is 4, the addresses scanned are `0x82600000`, `0x82600004`, `0x82600008`, etc. 
 
-Typically, fields of a struct are aligned to the size of the field type, so you can safely assume Int16 aligns to 2 bytes, Int64 aligns to 8, and so on. This is selected automatically for you, but you can change this value (e.g. packed struct)
+Typically, fields of a struct are aligned to the size of the field type, so you can safely assume Int16 aligns to 2 bytes, Int64 aligns to 8, and so on. This is selected automatically for you, but you can change this value (e.g. when game uses packed structs)
 
-> Note: make sure your start address suits the alignment, as in, don't set the start address to something like `0x82600023` if you're searching for an Int32, instead, start searching at `0x82600020`
-
-![image](https://github.com/user-attachments/assets/045be4bb-27c5-49fe-b79f-945ed674adf6)
+> [!NOTE]
+> Make sure your start address suits the alignment. For example, don't use `0x82600023` if you're searching for an Int32. Instead, use `0x82600020`
 
 On supported consoles, click the little green table button to open a dialog, which lets you select a memory region to scan. Games are usually around the `0x82000000` area.
 ![image](https://github.com/user-attachments/assets/8e9d71c0-a235-49f6-8bdf-c010bda1ef94)
 
-## First Scan
+# First Scan
 Once you've configured the search options and you've entered the value (or values, when searching between/not between) into the query(ies), click First Scan. This will search the scanning region in the Additional Options panel for values that match your search options.
 
 You'll see results show up in the left panel.
@@ -62,9 +67,10 @@ The status bar will show something like `Region a/b (c/d)`. This means it's proc
 
 Then, once the scan is complete, it may show `Updating result list...`. This is where it adds the results into the UI at a steady pace to prevent the UI freezing (rate of about 2000/s (system performance dependent)). It shows how many results are pending at the top.
 
-> You can cancel the activity once it shows `Updating results list`, and the rows become 'Hidden', but they will still be processed next scan along with the rows in the UI.
+> [!NOTE]
+> You can cancel the scan once it shows `Updating results list`, which makes the rows become 'Hidden', but they will still be processed during a Next Scan, along with the rows in the UI.
 
-## Next Scan
+# Next Scan
 This reads the values of all your current results and compares them to your search query(ies) again, and removes any that do not match.
 
 For example, you run First and Next scan for "25" (say it's an ammo count), but after first scan, you shot rounds, so the value became 22, and therefore won't show up in the next scan as you're searching for 25. 
@@ -74,8 +80,11 @@ There are 2 buttons `First` and `Prev` next to the value field. These toggle whe
 For example, say you want to find results whose values changed relative to the previous scan (includes first and all subsequent next scans), Select `Prev` and set the `Scan Type` to `NotEqual` 
 
 
-## Reset
+# Reset
 This clears all search results, allowing you to run First Scan again.
+
+# Stop
+The X button stops the scan.
 
 
 
