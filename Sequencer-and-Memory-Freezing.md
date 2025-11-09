@@ -1,6 +1,6 @@
 Accessible in the Tools menu. The task sequencer allows you to run small operations as a larger task. For example, constantly writing the same value/values to an address/addresses to effectively freeze it
 
-![image](https://github.com/user-attachments/assets/820de3de-d695-4440-92b0-e5443bbc0f1a)
+![](https://github.com/user-attachments/assets/5d8a9b5e-3213-4527-b797-8b42f299f178)
 
 > General note for the Value fields, you can add "f" or "d" on the end to try parse as float or double respectively, e.g. `25.4F`. Having a decimal point in the value will try to parse as double if the type is not currently float or double.
 
@@ -10,13 +10,12 @@ Create a sequence, type "inf" in the `Count` field. Then, add a `Set Memory` ope
 # Sequences Panel
 This contains a list of sequences. The `Run Count` specifies how many times to run the sequence when you click the Start button. The default is once. Typing "inf" or any negative number in it will make it run forever.
 
-### Busy Priority?
+### Network Priority?
 This is a special option for taking priority over the engine's connection, preventing anything else from using it. By default, tasks will share the engine's connection for simplicity. 
 
 But by doing this, it stops things like the scanner and the memory viewer's auto refresh from working until the sequence stops. By enabling this without a dedicated connection, you can make the sequence run faster and in real time, whereas otherwise it might have to wait half a second to obtain it from something else.
 
-> [!Note]
-> Busy Priority is useless when using a dedicated connection (see below for more info)
+This option is disabled with a dedicated connection (see [Status bar](#status-bar) below for more info)
 
 # Operation list panel
 This shows all of the operations the sequence will run. You can add more via the buttons at the top-right.
