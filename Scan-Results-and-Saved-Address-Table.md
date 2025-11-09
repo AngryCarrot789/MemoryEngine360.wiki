@@ -28,7 +28,7 @@ You can also group them into folders by selecting some rows and pressing CTRL+G.
 
 Note, in the context menu for entries, `Copy Address` copies the text in the address column, `Copy Absolute Address` supports resolving pointers.
 
-### Static and Dynamic Addresses
+# Static and Dynamic Addresses
 Static addresses are simple, they're just a fixed address value.
 
 Dynamic or Pointer addresses allow adding offsets to dereferenced pointers in a chain.
@@ -37,6 +37,13 @@ For example in the screen shot above, `8201AD74->1758->18C4->144->118->11C`, we 
 
 Then the final value will be the address of the useful data, in this example, the X position of an AI player controller in the BO1 single player (switches between woods and bowman on the first mission randomly when you respawn).
 
-### Saving/Loading
+### Caching
+Dynamic addresses support caching a part of the pointer chain by appending `[x]` to the end, where `x` is how many offsets are included in the cache.
+
+For example, I create an address `8201AD74->1758->18C4->144->118->11C[3]`. This means that the first time the pointer is resolved, `8201AD74->1758->18C4->144` will be computed and stored internally as `ResolvedBase`. Then after that, and also every time we resolve the pointer again, it only has to resolve `ResolvedBase->118->11C`, which means resolving the pointer is overall quicker.
+
+This is only recommended when you know the cacheable part will not change on the console (i.e. `ResolvedBase` would always resolve to the exact same value).
+
+# Saving/Loading
 XML is used to serialize and deserialize saved addresses
 
