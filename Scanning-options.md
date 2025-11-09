@@ -13,15 +13,17 @@ This specifies what type of data you're looking to search for:
 
 For integer types, the search query(ies) can be optionally parsed as hexadecimal.
 
+The can also be unsigned by checking the "Unsigned" check box in the Integer tab.
+
 Strings can be decoded in a specific encoding (e.g. UTF16), however, most strings are probably ASCII which is why it's the default. You can also toggle Ignore Cases to completely ignore capitalization of characters.
 
-ByteArray is the byte/pattern scanning option (wildcard chars are completely optional!). You enter the bytes to search for in hexadecimal, and for wildcards, just type a single question mark. Each byte/wildcard token is separated by a whitespace. For example: `04 C6 ? CA FE ? ? 02`
+ByteArray is the byte/pattern scanning option (wildcard chars are completely optional!). You enter the bytes (in hexadecimal format) to search for, and for wildcards, just type a single question mark. Each byte/wildcard token is separated by a whitespace. For example: `04 C6 ? CA FE ? ? 02`
 
 # Expression Mode
 > [!NOTE]
 > Note, if you get `NaN` results, add `v == v` to your expression.
 
-This is an alternative to Compare Mode, togglable via the "Expr." button. The value field will be parsed as an expression, and if the computed value is non-zero, a result is added to the scan results list.
+This is an alternative to Compare Mode, togglable via the `Expr.` button. The value field will be parsed as an expression, and if the computed value is non-zero, a result is added to the scan results list.
 
 Expressions have variables:
 - `v` is the value that was read from the console.
@@ -35,6 +37,19 @@ So technically, if you just set the expression as `v`, then any value that isn't
 if ((v) != 0)
     // add scan result to UI
 ```
+
+## Some notes about floating point numbers
+If you're new to floating point numbers, you may run into some weird issues.
+
+### NaN
+You might get `NaN` results when your expressions checks a range that crosses zero (i.e. `v <= 100 && v >= -100`). 
+
+To solve this, you would make the expression `v == v && v <= 100 && v >= -100`.
+
+### `==` and `!=`
+Not recommended. For example, for double-precision floats, `0.1 + 0.2 == 0.3` is actually false, whereas for single-precision floats, it is true. This is due to rounding issues. To get around this. you could do `abs(0.1 - 0.2) < TOLERANCE`. The tolerance could be, for example, `0.001`, or anything you want. For "roughly" equal, use a number closer to 1.0. For very nearly equal, use a much smaller number. This might not work well for huge numbers (e.g. beyond 100,000).
+
+This works because `abs()` converts negative numbers into positive. So if the result is smaller than the tolerance, they can be classed as "close enough".
 
 ## Conditional Operators
 Conditional AND (`&&`) and OR (`||`) operators are slightly different from Bitwise AND (`&`) and OR (`|`) in that they convert the value into a boolean first.
