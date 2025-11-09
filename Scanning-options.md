@@ -47,7 +47,7 @@ You might get `NaN` results when your expressions checks a range that crosses ze
 To solve this, you would make the expression `v == v && v <= 100 && v >= -100`.
 
 ### `==` and `!=`
-Not recommended. For example, for double-precision floats, `0.1 + 0.2 == 0.3` is actually false, whereas for single-precision floats, it is true. This is due to rounding issues. To get around this. you could do `abs(0.1 - 0.2) < TOLERANCE`. The tolerance could be, for example, `0.001`, or anything you want. For "roughly" equal, use a number closer to 1.0. For very nearly equal, use a much smaller number. This might not work well for huge numbers (e.g. beyond 100,000).
+Not recommended. For example, for double-precision floats, `0.1 + 0.2 == 0.3` is actually false, whereas for single-precision floats, it is true. This is due to rounding issues. To get around this. you could do `abs((0.1 + 0.2) - 0.3) < TOLERANCE`. The tolerance could be, for example, `0.001`, or anything you want. For "roughly" equal, use a number closer to 1.0. For very nearly equal, use a much smaller number. This might not work well for huge numbers (e.g. beyond 100,000).
 
 This works because `abs()` converts negative numbers into positive. So if the result is smaller than the tolerance, they can be classed as "close enough".
 
