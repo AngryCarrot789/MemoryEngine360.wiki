@@ -5,7 +5,7 @@ Accessible in the Tools menu. The task sequencer allows you to run small operati
 > General note for the Value fields, you can add "f" or "d" on the end to try parse as float or double respectively, e.g. `25.4F`. Having a decimal point in the value will try to parse as double if the type is not currently float or double.
 
 # Freezing memory
-It's as simple as adding a `Set Memory` operation at a specific memory address. Change the data type with the drop down, enter a value, connect to the console and click the start button. Note, the `ByteArray` data type does not support wildcards (yet).
+Create a sequence, type "inf" in the `Count` field. Then, add a `Set Memory` operation, configure the memory address, the data type with the drop down, and enter a value. Connect to your console and click the start button. Note, the `ByteArray` data type does not support wildcards (yet).
 
 # Sequences Panel
 This contains a list of sequences. The `Run Count` specifies how many times to run the sequence when you click the Start button. The default is once. Typing "inf" or any negative number in it will make it run forever.
