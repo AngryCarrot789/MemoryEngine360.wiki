@@ -102,16 +102,16 @@ add(element : table)
 ### Button functions
 These are instance methods, so the invisible first parameter is the button itself.
 
-The callback function is invoked with the Button table (as in, the table that you called one of the functions with) as the first parameter, which lets you access and modify the button itself during its own callback(s).
+The callback function is invoked with the Button (table) as the first parameter, which lets you access and modify the button itself during its own callback(s).
 
 ```lua
 -- Sets the function that runs when the user clicks then releases their mouse on the button
-set_press_function(callback : function(self : table))
+set_press_function(callback : function(sender : table))
 
 -- Sets the function that is called in a loop while the user has left-click pressed.
 -- The 'delta' parameter is the amount of time since the callback was last called, in seconds. 
 -- Remarks about the callback's return value: When no value is available or it returns false, the loop continues. When true, it breaks the loop (as if the user released their LMB). Return nothing or false to truly loop until the user stops pressing.
-set_holding_function(callback : function(self : table, delta : number) -> boolean?)
+set_holding_function(callback : function(sender : table, delta : number) -> boolean?)
 
 -- Sets the button's text
 set_text(text : string)
