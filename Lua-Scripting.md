@@ -319,6 +319,26 @@ end
 
 A `vec3` value is a table consisting of 3 elements: `X`, `Y` and `Z`. A `vec4` is the same but contains `W` as the 4th element.
 
+```lua
+vec3.add(a : table, b : table) -> table
+vec3.sub(a : table, b : table) -> table
+vec3.dot(a : table, b : table) -> number
+vec3.cross(a : table, b : table) -> table
+vec3.length(v : table) -> number
+vec3.normalize(v : table) -> table
+vec3.scale(v : table, s : number) -> table
+vec3.lerp(a : table, b : table, t : number) -> table
+vec3.distance(a : table, b : table) -> number
+
+vec4.add(a : table, b : table) -> table
+vec4.sub(a : table, b : table) -> table
+vec4.dot(a : table, b : table) -> number
+vec4.length(v : table) -> number
+vec4.normalize(v : table) -> table
+vec4.scale(v : table, s : number) -> table
+vec4.lerp(a : table, b : table, t : number) -> table
+```
+
 The `mat4x4` table contains matrix4x4 functions. These are all static and operate using tables which should contain 16 numeric elements.
 
 Matrices are read and written as row major, meaning they're stored in memory as such:
