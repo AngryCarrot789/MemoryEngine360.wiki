@@ -38,6 +38,8 @@ gui.destroy_timer(timer : TimerObject)
 ```
 
 ### Functions for all GUI elements
+These are instance methods, so the invisible first parameter is the element itself
+
 ```lua
 -- Horizontally aligns this element relative to the parent. Can be "stretch", "left", "center" or "right"
 set_align_h(align : string)
@@ -46,8 +48,18 @@ set_align_h(align : string)
 set_align_v(align : string)
 ```
 
+### Panel Functions
+Stack, Dock and Grid panels contain these functions. These are instance methods, so the invisible first parameter is the panel itself
+```lua
+-- Returns the index of the element within the panel. The index is zero-based, so 0 is the first element. If the element was not found, -1 is returned.
+index_of(element : table) -> number
+
+-- Removes an element from the panel at the given index
+remove_at(index : number)
+```
+
 ### GridPanel functions
-All column/row parameters pass column first and row next, so that it behaves like X and Y coordinates
+All column/row parameters pass column first and row next, so that it behaves like X and Y coordinates. These are instance methods, so the invisible first parameter is the panel itself
 ```lua
 -- Note: Row and column indices are zero-based and cannot be negative
 --       RowSpan and ColumnSpan must be >= 1
@@ -61,9 +73,17 @@ add_row(layout: string)
 
 -- Adds a column with the given format for the pixel width. E.g. "25", "3*", "Auto"
 add_column(layout: string)
+
+-- Removes the row at the given index. The index is zero-based, so 0 is the first row.
+remove_row(index : number)
+
+-- Removes the column at the given index. The index is zero-based, so 0 is the first column.
+remove_column(index : number)
 ```
 
 ### DockPanel functions
+These are instance methods, so the invisible first parameter is the panel itself
+
 ```lua
 -- Adds an element docked to either "left", "top", "right" or "bottom"
 add(dock : string, element : table)
@@ -72,12 +92,16 @@ add(element : table)
 ```
 
 ### StackPanel functions
+These are instance methods, so the invisible first parameter is the panel itself
+
 ```lua
 -- Adds an element
 add(element : table)
 ```
 
 ### Button functions
+These are instance methods, so the invisible first parameter is the button itself
+
 ```lua
 -- Sets the function that runs when the user clicks then releases their mouse on the button
 set_press_function(callback : function)
@@ -103,6 +127,8 @@ In the demo script at the bottom of the page, the text increments by 3000 per se
 > Do not create your own loop inside of this, because the outer loop will pump any queued messages automatically. If you need a loop, call `pump.try_run_messages()` often
 
 ### Text Block functions
+These are instance methods, so the invisible first parameter is the text block itself
+
 ```lua
 -- Sets the text of the text block
 set_text(text : string)
