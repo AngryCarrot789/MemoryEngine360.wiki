@@ -52,6 +52,9 @@ set_align_v(align : string)
 -- MinWidth and MinHeight are 0 by default
 -- MaxWidth and MaxHeight are math.huge by default
 
+-- By default, all controls will try to take up as much space as possible, 
+-- which is typically better than using a fixed width or height.
+-- It's also better to use a grid instead of fixed size/offsets, since it will resize properly
 set_width(value : number?)
 set_height(value : number?)
 set_minwidth(value : number?)
