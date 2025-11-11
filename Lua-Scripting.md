@@ -2,52 +2,37 @@ Accessible in the tools menu (`Tools > Scripting`), this is an alternative to th
 
 ![Example](https://github.com/user-attachments/assets/79167504-00ee-4358-808c-5a00a9254fdd)
 
+See [Examples](#examples) for some examples
+
 # Connection
 Scripts will use the engine's connection by default. However, like task sequences, each script can have its own dedicated connection. Click the 3rd button on the bottom-left of the screen to open the connection dialog, or right-click the tab and click `Connect to Console`.
-
-# Example "tree"
-
-```lua
-function isdirectory(path)
-    return path:sub(-1) == "\\"
-end
-
-function printchildren(filePath, prefix)
-    local tab = engine.getfiles(filePath, true, true)
-    for i, val in pairs(tab) do
-        print(prefix .. val)
-        if (isdirectory(val)) then
-            printchildren(filePath .. val, prefix .. "  ")
-        end
-    end    
-end
-
-local myDrives = engine.drivelist()
-for i, drive in pairs(myDrives) do
-    print(drive)
-    printchildren(drive, "  ")
-end
-```
 
 # Engine Functions
 
 The `engine` table contains the functions for network operations. The list of available methods:
-- `readnumber(address : string|number, type : string) -> number`
-- `writenumber(address : string|number, type : string, value : number)`
-- `readstring(address : string|number, length : number) -> string`
-- `writestring(address : string|number, value : string)`
-- `readbytes(address : string|number, count : number) -> table`
-- `writebytes(address : string|number, bytes : table|string)`
-  
-  The 'bytes' argument can be either an array table of numbers or a comma-separated string of numbers: `{0, 1, 2, 255}` or `"0,1, 2,255"`
-- `setfrozen(freeze : boolean) -> boolean`
 
-  The return value is whether the frozen state was changed. E.g. if freezing when already frozen, this returns false.
-  ```lua
-  local didFreeze = engine.setfrozen(true)
-  local didUnFreeze = engine.setfrozen(false)
-  ```
-- `isfrozen() -> boolean`
+```lua
+readnumber(address : string|number, type : string) -> number
+writenumber(address : string|number, type : string, value : number)
+
+-- Reads an ASCII string with the given number of chars
+readstring(address : string|number, length : number) -> string
+
+-- Read a null-terminated string from the console
+readcstr(address : string|number) -> string
+
+writestring(address : string|number, value : string)
+readbytes(address : string|number, count : number) -> table
+
+-- The 'bytes' argument can be either an array table of numbers or a comma-separated string of numbers: `{0, 1, 2, 255}` or `"0,1, 2,255"`
+writebytes(address : string|number, bytes : table|string)
+
+-- The return value is whether the frozen state was changed. E.g. if freezing when already frozen, this returns false.
+setfrozen(freeze : boolean) -> boolean
+
+isfrozen() -> boolean
+```
+
 - `sendnotification(icon : string, message : string?)`
   
   The [XNotifyLogo Types](#xnotifylogo-types) section contains a list of available logo types. The message is optional, and some icons do not use the message.
@@ -62,18 +47,19 @@ The `engine` table contains the functions for network operations. The list of av
       print(drive)
   end
   ```
-- `getfiles(path : string, includeFiles : boolean, includeDirs : boolean) -> array[name]`
-  
-  Returns an "array" table of files and folders, where each value in the table is the **name** (relative to the given path). 
 
-  Directories end with the path separator char (which is `\` on xbox). You can use `engine.pathseparator()` to find out what it is.
+```lua
+-- Returns an "array" table of files and folders, where each value in the table is the **name** (relative to the given path). 
+-- Directories end with the path separator char (which is `\` on xbox). You can use `engine.pathseparator()` to find out what it is. 
+-- The parameters `includeFiles` and `includeDirs` specify whether to include files and directories in the results. Setting both to false will yield no results. 
+getfiles(path : string, includeFiles : boolean, includeDirs : boolean) -> array[name]
 
-  The parameters `includeFiles` and `includeDirs` specify whether to include files and directories in the results. Setting both to false will yield no results.
-- `deleterecursive(path : string)`
-- `launchfile(path : string)`
-- `movefile(oldPath : string, newPath : string)`
-- `mkdir(dirPath : string)`
-- `pathseparator() -> string`
+deleterecursive(path : string)
+launchfile(path : string)
+movefile(oldPath : string, newPath : string)
+mkdir(dirPath : string)
+pathseparator() -> string
+```
 
 Functions that take an address must be either a number or a string. For strings, prefix with `"0x"` to parse as hexadecimal.
 
@@ -284,3 +270,35 @@ If you wish to use bitwise operations:
 - `rshift(a, b)`
 
 If you want to format a number as a hex string: `print(string.format("%x", bit32.bor(0x1000, 0x1)))` will print "1001"
+
+# Examples
+Here are some usage examples.
+
+### Freezing console
+```lua
+local didFreeze = engine.setfrozen(true)
+local didUnFreeze = engine.setfrozen(false)
+```
+
+### Tree
+```lua
+function isdirectory(path)
+    return path:sub(-1) == "\\"
+end
+
+function printchildren(filePath, prefix)
+    local tab = engine.getfiles(filePath, true, true)
+    for i, val in pairs(tab) do
+        print(prefix .. val)
+        if (isdirectory(val)) then
+            printchildren(filePath .. val, prefix .. "  ")
+        end
+    end    
+end
+
+local myDrives = engine.drivelist()
+for i, drive in pairs(myDrives) do
+    print(drive)
+    printchildren(drive, "  ")
+end
+```
