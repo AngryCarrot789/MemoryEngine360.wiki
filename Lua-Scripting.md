@@ -324,7 +324,8 @@ vec3.add(a : table, b : table) -> table
 vec3.sub(a : table, b : table) -> table
 vec3.dot(a : table, b : table) -> number
 vec3.cross(a : table, b : table) -> table
-vec3.length(v : table) -> number
+vec3.mag(v : table) -> number
+vec3.mag2(v : table) -> number
 vec3.normalize(v : table) -> table
 vec3.scale(v : table, s : number) -> table
 vec3.lerp(a : table, b : table, t : number) -> table
@@ -333,7 +334,8 @@ vec3.distance(a : table, b : table) -> number
 vec4.add(a : table, b : table) -> table
 vec4.sub(a : table, b : table) -> table
 vec4.dot(a : table, b : table) -> number
-vec4.length(v : table) -> number
+vec4.mag(v : table) -> number
+vec4.mag2(v : table) -> number
 vec4.normalize(v : table) -> table
 vec4.scale(v : table, s : number) -> table
 vec4.lerp(a : table, b : table, t : number) -> table
