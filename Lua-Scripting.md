@@ -39,6 +39,11 @@ readmat4x4(address : string|number) -> table
 -- Writes a row-major 4x4 float matrix, which is 64 bytes, to the console at the given address.
 writemat4x4(address : string|number, matrix : table)
 
+readvec3(address : string|number) -> table
+writevec3(address : string|number, vector : table)
+readvec4(address : string|number) -> table
+writevec4(address : string|number, vector : table)
+
 -- The return value is whether the frozen state was changed. E.g. if freezing when already frozen, this returns false.
 setfrozen(freeze : boolean) -> boolean
 
