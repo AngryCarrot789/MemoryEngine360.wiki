@@ -46,6 +46,18 @@ set_align_h(align : string)
 
 -- Vertically aligns this element relative to the parent. Can be "stretch", "top", "center" or "bottom"
 set_align_v(align : string)
+
+-- These 6 functions accept nil (to clear the fixed size value) or a normal number.
+-- Width and Height are nil by default, which means auto-size
+-- MinWidth and MinHeight are 0 by default
+-- MaxWidth and MaxHeight are math.huge by default
+
+set_width(value : number?)
+set_height(value : number?)
+set_minwidth(value : number?)
+set_maxwidth(value : number?)
+set_minheight(value : number?)
+set_maxheight(value : number?)
 ```
 
 ### Panel Functions
