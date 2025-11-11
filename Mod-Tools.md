@@ -102,7 +102,7 @@ add(element : table)
 ### Button functions
 These are instance methods, so the invisible first parameter is the button itself.
 
-The callback function is passed the Button table (as in, the table that you called one of the functions with) as the first parameter.
+The callback function is invoked with the Button table (as in, the table that you called one of the functions with) as the first parameter, which lets you access and modify the button itself during its own callback(s).
 
 ```lua
 -- Sets the function that runs when the user clicks then releases their mouse on the button
@@ -151,19 +151,19 @@ function CreateTestDock(side)
 
     -- create a horizontal stack panel
     local bottom_spL = gui.create_stackpanel(true)
-    bottom_spL.add(bottom_spL, gui.create_button(side .. " left btn 1"))
-    bottom_spL.add(bottom_spL, gui.create_button(side .. " left btn 2"))
-    bottom_spL.add(bottom_spL, gui.create_button(side .. " left btn 3"))  
+    bottom_spL:add(gui.create_button(side .. " left btn 1"))
+    bottom_spL:add(gui.create_button(side .. " left btn 2"))
+    bottom_spL:add(gui.create_button(side .. " left btn 3"))  
 
     -- create a horizontal stack panel
     local bottom_spR = gui.create_stackpanel(true)
-    bottom_spR.add(bottom_spR, gui.create_button(side .. " right btn 1"))
-    bottom_spR.add(bottom_spR, gui.create_button(side .. " right btn 2"))
-    bottom_spR.add(bottom_spR, gui.create_button(side .. " right btn 3"))
+    bottom_spR:add(gui.create_button(side .. " right btn 1"))
+    bottom_spR:add(gui.create_button(side .. " right btn 2"))
+    bottom_spR:add(gui.create_button(side .. " right btn 3"))
 
     -- add panels to the dock
-    dock.add(dock, "left", bottom_spL)
-    dock.add(dock, "right", bottom_spR)
+    dock:add("left", bottom_spL)
+    dock:add("right", bottom_spR)
 
     return dock
 end
@@ -171,30 +171,35 @@ end
 -- create our root panel, which will fill the last child (tmpstack)
 -- to the window contents (inbetween the top and bottom docks ofc)
 local root = gui.create_dockpanel(true)
-root.add(root, "top", CreateTestDock("Top "))
-root.add(root, "bottom", CreateTestDock("Bottom "))
+
+-- For some reason we have to set these as local variables before passing to root:add(), otherwise we get 511 arguments???
+local top_panel = CreateTestDock("Top ")
+local btm_panel = CreateTestDock("Bottom ")
+
+root:add("top", top_panel)
+root:add("bottom", btm_panel)
 
 -- create a vertical stack panel
 local tmpstack = gui.create_stackpanel(true)
-tmpstack.add(tmpstack, gui.create_text("Hello!"))
+tmpstack:add(gui.create_text("Hello!"))
 
 local tmpbutton1 = gui.create_button("Click to incr per press")
-tmpbutton1.set_press_function(tmpbutton1, function ()
+tmpbutton1:set_press_function(function (sender)
     press_btn_counter = press_btn_counter + 1
-    tmpbutton1.set_text(tmpbutton1, press_btn_counter)
+    sender:set_text(press_btn_counter)
 end)
 
-tmpstack.add(tmpstack, tmpbutton1)
+tmpstack:add(tmpbutton1)
 
 local tmpbutton2 = gui.create_button("Click to incr while holding")
-tmpbutton2.set_holding_function(tmpbutton2, function (delta)
+tmpbutton2:set_holding_function(function (sender, delta)
     holding_btn_counter = holding_btn_counter + 1
-    tmpbutton2.set_text(tmpbutton2, holding_btn_counter)
+    sender:set_text(holding_btn_counter)
 end)
 
-tmpstack.add(tmpstack, tmpbutton2)
+tmpstack:add(tmpbutton2)
 
-root.add(root, tmpstack)
+root:add(tmpstack)
 
 -- assign root panel to the GUI
 gui.set_root_panel(root)
@@ -227,25 +232,25 @@ local btn_lft = gui.create_button("-X");
 local btn_rht = gui.create_button("+X");
 local btn_bck = gui.create_button("-Y");
 
-btn_fwd:set_holding_function(function (delta)
+btn_fwd:set_holding_function(function (sender, delta)
     local num = engine.readnumber(0x830CBFA0, "float") + (100 * delta)
     engine.writenumber(0x830CBFA0, "float", num)
     tb_y:set_text("Pos Y: " .. tostring(num))
 end)
 
-btn_lft:set_holding_function(function (delta)
+btn_lft:set_holding_function(function (sender, delta)
     local num = engine.readnumber(0x830CBF9C, "float") - (100 * delta)
     engine.writenumber(0x830CBF9C, "float", num)
     tb_x:set_text("Pos X: " .. tostring(num))
 end)
 
-btn_rht:set_holding_function(function (delta)
+btn_rht:set_holding_function(function (sender, delta)
     local num = engine.readnumber(0x830CBF9C, "float") + (100 * delta)
     engine.writenumber(0x830CBF9C, "float", num)
     tb_x:set_text("Pos X: " .. tostring(num))
 end)
 
-btn_bck:set_holding_function(function (delta)
+btn_bck:set_holding_function(function (sender, delta)
     local num = engine.readnumber(0x830CBFA0, "float") - (100 * delta)
     engine.writenumber(0x830CBFA0, "float", num)
     tb_y:set_text("Pos Y: " .. tostring(num))
