@@ -8,6 +8,8 @@ See [Engine Functions](#engine-functions) for info about all of the engine funct
 
 See [JRPC](#jrpc) for JRPC functions
 
+See [3d Math](#3d-math) for matrix4x4 and vector math
+
 # Connection
 Scripts will use the engine's connection by default. However, like task sequences, each script can have its own dedicated connection. Click the 3rd button on the bottom-left of the screen to open the connection dialog, or right-click the tab and click `Connect to Console`.
 
@@ -311,4 +313,42 @@ for i, drive in pairs(myDrives) do
     print(drive)
     printchildren(drive, "  ")
 end
+```
+
+# 3d Math
+
+A `vec3` value is a table consisting of 3 elements: `X`, `Y` and `Z`. A `vec4` is the same but contains `W` as the 4th element.
+
+```lua         
+-- Creates an identity matrix
+mat4x4.identity() -> table
+mat4x4.add(a : table, b : table) -> table
+mat4x4.sub(a : table, b : table) -> table
+
+-- Multiply a matrix by another matrix or a scalar
+mat4x4.mul(a : table, b : table|number) -> table
+
+-- Flips the matrix diagonally. Useful if a game stores matrices in memory as column-major, since reading and writing matrices is treated as row-major.
+mat4x4.transpose(matrix : table) -> table
+
+-- Tries to invert a matrix, or returns nil
+mat4x4.invert(matrix : table) -> table?
+
+mat4x4.make_orthographic(width : number, height : number, near : number, far : number) -> table
+mat4x4.make_perspective(width : number, height : number, near : number, far : number) -> table
+mat4x4.make_ortho_off_center(left : number, right : number, bottom : number, top : number, near : number, far : number) -> table
+mat4x4.make_perspective_off_center(left : number, right : number, bottom : number, top : number, near : number, far : number) -> table
+mat4x4.make_perspective_fov(fov : number, aspectRatio : number, near : number, far : number) -> table
+mat4x4.make_reflection(plane : vec4) -> table
+mat4x4.make_scale(x : number, y : number, z : number) -> table
+mat4x4.make_shadow(lightDirection : vec3, plane : vec4) -> table
+mat4x4.make_translation(x : number, y : number, z : number) -> table
+mat4x4.make_world_matrix(position : vec3, forward : vec3, up : vec3) -> table
+mat4x4.make_billboard(objPos : vec3, camPos : vec3, rotateAxis : vec3, camForward : vec3, objForward : vec3) -> table
+mat4x4.make_look_at(eye : vec3, target : vec3, up : vec3) -> table
+mat4x4.make_rot_x(radians : number) -> table
+mat4x4.make_rot_y(radians : number) -> table
+mat4x4.make_rot_z(radians : number) -> table
+mat4x4.from_axis_angle(axis : vec3, radians : number) -> table
+mat4x4.from_yaw_pitch_roll(yaw : number, pitch : number, roll : number) -> table
 ```
