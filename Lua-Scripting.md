@@ -2,7 +2,11 @@ Accessible in the tools menu (`Tools > Scripting`), this is an alternative to th
 
 ![Example](https://github.com/user-attachments/assets/79167504-00ee-4358-808c-5a00a9254fdd)
 
-See [Examples](#examples) for some examples
+See [Examples](#examples) for some examples.
+
+See [Engine Functions](#engine-functions) for info about all of the engine functions
+
+See [JRPC](#jrpc) for JRPC functions
 
 # Connection
 Scripts will use the engine's connection by default. However, like task sequences, each script can have its own dedicated connection. Click the 3rd button on the bottom-left of the screen to open the connection dialog, or right-click the tab and click `Connect to Console`.
@@ -26,6 +30,12 @@ readbytes(address : string|number, count : number) -> table
 
 -- The 'bytes' argument can be either an array table of numbers or a comma-separated string of numbers: `{0, 1, 2, 255}` or `"0,1, 2,255"`
 writebytes(address : string|number, bytes : table|string)
+
+-- Reads a row-major 4x4 float matrix (64 bytes) as a table (containing 16 elements). Row major as in the first 4 elements are on the first row.
+readmat4x4(address : string|number) -> table
+
+-- Writes a row-major 4x4 float matrix, which is 64 bytes, to the console at the given address.
+writemat4x4(address : string|number, matrix : table)
 
 -- The return value is whether the frozen state was changed. E.g. if freezing when already frozen, this returns false.
 setfrozen(freeze : boolean) -> boolean
