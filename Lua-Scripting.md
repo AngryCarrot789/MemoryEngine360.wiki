@@ -319,7 +319,29 @@ end
 
 A `vec3` value is a table consisting of 3 elements: `X`, `Y` and `Z`. A `vec4` is the same but contains `W` as the 4th element.
 
-```lua         
+The `mat4x4` table contains matrix4x4 functions. These are all static and operate using tables which should contain 16 numeric elements.
+
+Matrices are read and written as row major, meaning they're stored in memory as such:
+```
+   M11 M12 M13 M14 ->
+-> M21 M22 M23 M24 ->
+-> M31 M32 M33 M34 ->
+-> M41 M42 M43 M44
+```
+
+Where M11 is the first element, M14 is the 4th element, and M43 is second to last element.
+
+A transformation matrix is stored as such: 
+```
+SX 0  0  0
+0  SY 0  0
+0  0  SY 0
+PX PY PZ 1
+```
+
+Where SX, SY, SZ is the scale, and PX, PY, and PZ is the translation.
+
+```lua
 -- Creates an identity matrix
 mat4x4.identity() -> table
 mat4x4.add(a : table, b : table) -> table
@@ -340,12 +362,12 @@ mat4x4.make_ortho_off_center(left : number, right : number, bottom : number, top
 mat4x4.make_perspective_off_center(left : number, right : number, bottom : number, top : number, near : number, far : number) -> table
 mat4x4.make_perspective_fov(fov : number, aspectRatio : number, near : number, far : number) -> table
 mat4x4.make_reflection(plane : vec4) -> table
-mat4x4.make_scale(x : number, y : number, z : number) -> table
 mat4x4.make_shadow(lightDirection : vec3, plane : vec4) -> table
-mat4x4.make_translation(x : number, y : number, z : number) -> table
 mat4x4.make_world_matrix(position : vec3, forward : vec3, up : vec3) -> table
 mat4x4.make_billboard(objPos : vec3, camPos : vec3, rotateAxis : vec3, camForward : vec3, objForward : vec3) -> table
 mat4x4.make_look_at(eye : vec3, target : vec3, up : vec3) -> table
+mat4x4.make_translation(x : number, y : number, z : number) -> table
+mat4x4.make_scale(x : number, y : number, z : number) -> table
 mat4x4.make_rot_x(radians : number) -> table
 mat4x4.make_rot_y(radians : number) -> table
 mat4x4.make_rot_z(radians : number) -> table
