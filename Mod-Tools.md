@@ -171,7 +171,7 @@ set_address(value : string|number)
 -- Sets the value as a decimal number
 set_number(value : number)
 
--- Gets the value in the text box. This can be either a string or number.
+-- Gets the value in the text box. This returns either a string ("text" mode) or number ("address" or "number" mode).
 get_value() -> string|number
 
 -- Sets the callback that runs when the text box's value changes. This includes both from code (e.g. set_number), or when the user types something and presses enter or moves focus away from the text box.
