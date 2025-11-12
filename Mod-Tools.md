@@ -384,6 +384,32 @@ end
 
 ![](https://github.com/user-attachments/assets/4430ca72-a63e-4a3f-9d7d-906601b878e4)
 
+## Handling key presses and value changes for text boxes
+```lua
+s_TbValChange = gui.create_text("")
+s_TbKeyPressed = gui.create_text("")
+
+local tb = gui.create_textbox("address")
+tb:set_value_change_function(function (sender)
+    s_TbValChange:set_text(tostring(sender:get_value()))
+end)
+
+tb:set_keypress_function(function (sender, press, symbol, code)
+    s_TbKeyPressed:set_text(tostring(press) .. ", " .. symbol .. ", " .. tostring(code))
+end)
+
+local stack = gui.create_stackpanel(true)
+stack:add(tb)
+stack:add(s_TbValChange)
+stack:add(s_TbKeyPressed)
+
+gui.set_root_panel(stack)
+
+while true do
+    pump.run_messages()
+end
+```
+
 # Key Codes
 In key callbacks, the `Code` column corresponds to the `keyCode` parameter.
 
