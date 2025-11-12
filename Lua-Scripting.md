@@ -10,6 +10,11 @@ See [JRPC](#jrpc) for JRPC functions
 
 See [3d Math](#3d-math) for matrix4x4 and vector math
 
+> [!NOTE]
+> Make sure to use `local` global variables. There seems to be an issue with either the lua compiler or runtime where writing to a global within closure functions can cause the script throw an error due to missing UpValues. 
+>
+> If you don't want to do this, then instead of doing `s_MyGlobal = variable`, do `_G["s_MyGlobal"] = variable`
+
 # Connection
 Scripts will use the engine's connection by default. However, like task sequences, each script can have its own dedicated connection. Click the 3rd button on the bottom-left of the screen to open the connection dialog, or right-click the tab and click `Connect to Console`.
 
