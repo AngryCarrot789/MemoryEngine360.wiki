@@ -165,14 +165,16 @@ For more info on `rpctype`, see [RPCType](#return-value-rcptype)
 > [!IMPORTANT]
 > Breakpoints do not work on my Falcon, so perhaps they only work on actual devkit consoles or require additional software.
 
+The `debugger` table contains engine debugging functions. This is different from the `debug` table, which is for debugging the lua environment, and is limited to when running Memory Engine with an IDE debugger attached and built in debug mode.
+
 ```lua             
-debug.add_breakpoint(address : number|string)
-debug.remove_breakpoint(address : number|string)
+debugger.add_breakpoint(address : number|string)
+debugger.remove_breakpoint(address : number|string)
 ```
 
 ```lua
 -- Sets a hardware breakpoint that suspends the title execution when the memory section is referenced
-debug.set_data_breakpoint(address : number|string, type: string, size : number|string)
+debugger.set_data_breakpoint(address : number|string, type: string, size : number|string)
 ```
 - `type` must be one of:
   - "w": Break if address is written
@@ -183,12 +185,12 @@ debug.set_data_breakpoint(address : number|string, type: string, size : number|s
 
 ```lua
 -- Increment thread suspend counter. Non-zero means thread is suspended
-debug.incr_suspend(threadId : number|string)
+debugger.incr_suspend(threadId : number|string)
 
 -- Decrease thread suspend counter. Zero means thread can run
-debug.decr_suspend(threadId : number|string)
+debugger.decr_suspend(threadId : number|string)
 
-debug.find_functions(addresses... : number|string) -> table
+debugger.find_functions(addresses... : number|string) -> table
     Returns a table of tables, where each sub tables contains the keys:
       - "module" : string
       - "address" : number
