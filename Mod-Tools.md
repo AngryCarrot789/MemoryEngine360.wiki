@@ -337,11 +337,7 @@ end
 
 ## Temperature Display
 ```lua
-function GetTemperature(sensorType)
-    if sensorType < 0 or sensorType > 3 then
-        error("Sensor type must be 0, 1, 2, or 3")
-    end
-    
+function GetSensorData()
     local addr_HalSendSMCMessage = jrpc.getprocaddress("xboxkrnl.exe", 0x29)
 
     -- XamSwapDiscPatchAddress + 0x3000
@@ -350,7 +346,14 @@ function GetTemperature(sensorType)
     local smcMsg = "7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0"
     jrpc.callat("int", addr_HalSendSMCMessage, {"byte[]", smcMsg}, {"int", addr_XamBuffer})
 
-    local data = engine.readbytes(addr_XamBuffer, 12)
+    return engine.readbytes(addr_XamBuffer, 12)
+end
+
+function GetTemperature(sensorType, data)
+    if sensorType < 0 or sensorType > 3 then
+        error("Sensor type must be 0, 1, 2, or 3")
+    end
+    
     local lo = data[sensorType * 2 + 2]
     local hi = data[sensorType * 2 + 3]
     return bit32.bor(lo, bit32.lshift(hi, 8)) / 256.0
@@ -362,10 +365,11 @@ s_MemLabel = gui.create_text("MEMORY: ? c")
 s_BrdLabel = gui.create_text("CHASSIS: ? c")
 
 function UpdateTemps()
-    s_CpuLabel:set_text("CPU: " .. GetTemperature(0) .. "c")
-    s_GpuLabel:set_text("GPU: " .. GetTemperature(1) .. "c")
-    s_MemLabel:set_text("MEMORY: " .. GetTemperature(2) .. "c")
-    s_BrdLabel:set_text("CHASSIS: " .. GetTemperature(3) .. "c")
+    local data = GetSensorData()
+    s_CpuLabel:set_text("CPU: " .. GetTemperature(0, data) .. "c")
+    s_GpuLabel:set_text("GPU: " .. GetTemperature(1, data) .. "c")
+    s_MemLabel:set_text("MEMORY: " .. GetTemperature(2, data) .. "c")
+    s_BrdLabel:set_text("CHASSIS: " .. GetTemperature(3, data) .. "c")
 end
 
 local stack = gui.create_stackpanel(true)
