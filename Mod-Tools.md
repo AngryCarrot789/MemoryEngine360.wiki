@@ -4,17 +4,39 @@ Mod tools support all the functions that scripts support (e.g. `engine.readnumbe
 
 ## Functions
 
+### GUI element constructors
+The 6 constructor functions create GUI elements, and return a table which represents the element.
 ```lua
--- These 4 functions return a table that represent the GUI element.
+-- Creates a dock panel, which arranges its children by docking them to specific anchors. 
+-- The final position of the children depends on the order they were inserted into the panel, as well as dock type
 gui.create_dockpanel(lastChildFill : boolean) -> table
+
+-- Creates a stack panel, which arranges its children by stacking them vertically or horizontally
 gui.create_stackpanel(isVertical : boolean)   -> table
+
+-- Creates a grid panel, which arranges its children in a grid
 gui.create_gridpanel()                        -> table
+
+-- Creates a button with the given initial text
 gui.create_button(text : string)              -> table
+
+-- Create a text block, which just draws plain text
 gui.create_text(text : string)                -> table
+
+-- Creates a text box, which allows for user input.
+-- inputType must be one of: "text", "address" or "number".
+gui.create_textbox(inputType : string)        -> table
 
 -- Sets the GUI's root panel to draw
 gui.set_root_panel(panel : table)
+```
 
+### GUI message pump
+These are two functions for running the mod tool. These two methods should be called in a loop. 
+
+Ideally, use `run_messages` instead of `try_run_messages`, to reduce CPU usage.
+
+```lua
 -- Blocks until there's pending messages queued on the lua thread, then processes them, and returns.
 -- For example, when the user presses a button, it dispatches a click event to the lua thread,
 -- then this method will process that press event (which starts an internal loop until the click
