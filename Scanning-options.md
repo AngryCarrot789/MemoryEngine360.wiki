@@ -9,7 +9,7 @@ This specifies what type of data you're looking to search for:
 - Float (single precision, 32 bit floating point number)
 - Double (double precision, 64 bit floating point number)
 - String
-- ByteArray
+- ByteArray (aka Pattern)
 
 For integer types, the search query(ies) can be optionally parsed as hexadecimal.
 
