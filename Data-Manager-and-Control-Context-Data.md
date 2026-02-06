@@ -15,7 +15,7 @@ The entries are merged top-to-bottom, and descendants have priority over the val
 This process is fully automatic. When the local context of any control changes, the inherited context becomes invalidated, and the event `InheritedContextChangedEvent` is fired on every visual descendent of the control whose local context changes.
 
 > [!Warning]
-> When a control is attached to a visual tree, the current inherited data is invalidated and `InheritedContextChangedEvent` is invoked. However, this does not happen when a control is detached from the visual tree, which can lead to undefined behaviour with detached controls, however, it massively improves the performance of auto-invalidation, and is therefore worth it.
+> When a control's parent changes, its inherited data is only invalidated if that parent is now non-null and is attached to the visual tree (as in, has a visual root). This can lead to undefined behaviour with detached controls, however, it massively improves the performance of auto-invalidation.
 > 
 > If you absolutely need to use inherited context of controls not attached to the VT, you can either invoke `InvalidateInheritedContext` and then access it, or use `EvaluateContextDataRaw()` (which is what `GetFullContextData()` calls when the data was invalidated)
 
