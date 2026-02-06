@@ -1,12 +1,12 @@
-# Core plugins
+This page is about plugins; the types of plugins, and how make one.
+
+## What are Core plugins?
 
 These are more like 'modules' of the application. They are projects referenced by the main project and are loaded before dynamic plugins.
 
-Core plugins are the first plugins to be loaded.
+## What are Dynamic/Assembly plugins?
 
-# Dynamic/Assembly plugins
-
-These are plugins that are completely dynamically loaded. This system is still WIP, but they can do everything a core plugin can do.   
+These are plugins that are completely dynamically loaded from the plugins within the same directory as the application exe. This system is still WIP, but they can do everything a core plugin can do.   
 Assembly loading doesn't use an `AssemblyLoadContext`, so there's versioning issues to deal with.
 
 Dynamic plugins are loaded after all core plugins have loaded.
