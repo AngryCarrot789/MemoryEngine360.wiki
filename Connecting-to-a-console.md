@@ -15,7 +15,7 @@ Click `File > Connect to console...` or press `CTRL+O`. It will open up a dialog
 When debugging in an IDE, there will also be a debug connection called "Test", that either does nothing, or throws an IO or timeout exception when attempting to read/write. This is an integration test used to ensure errors are handled properly and do not crash the app.
 
 ## Custom plugins
-Memory Engine is designed to be flexible, and as such, allows you to register custom connections. So feel free to try writing one for yourself! See [MemEngine360.Xbox360XBDM](https://github.com/AngryCarrot789/MemoryEngine360/tree/master/MemEngine360.Xbox360XBDM) for a codebase example.
+Memory Engine is designed to be flexible, and as such, allows you to register custom connections. So feel free to try writing one for yourself! See [MemEngine360.Xbox360XBDM](https://github.com/AngryCarrot789/MemoryEngine360/tree/master/Xbox/MemEngine360.Xbox360XBDM) for a codebase example.
 
 # Dedicated Connection
 Some features such as the Task Sequencer, Debugger, and Lua Scripts, support a "dedicated connection", which is literally just a new connection separate from the engine's connection. It usually has the same icon as the normal connect icon except with a gold arrow
