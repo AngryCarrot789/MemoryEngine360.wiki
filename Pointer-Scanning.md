@@ -8,7 +8,7 @@ At the moment, the pointer scanner can only search for a target address, which i
 ## Memory Dumping
 First make sure you're connected to the console via the xbdm connection.
 
-The easiest way to memory dump the game is to open the module explorer (in the `Tools` menu), select the game on the left (usually called **default.xex**), then click the `Memory Dump` button on the top-right side. You'll see in the engine window's status bar it'll show the progress of the dump.
+The easiest way to memory dump the game is to open the `Module Explorer` (in the `Tools` menu), select the game on the left (usually called **default.xex**), then click the `Dump Memory` button on the top-right side. You'll see in the engine window's status bar it'll show the progress of the dump.
 
 > [!Note]
 > This button is not in the latest release, you'll need to compile from sources
