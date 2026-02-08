@@ -7,3 +7,6 @@ The first dialog requests the Start/Length values for the memory region. The 2nd
 Note that the xbox 360 is a big-endian system, so if you plan on processing the binary file in cheat engine and your CPU is little-endian (which it most likely is), you'll need to either scan using a big-endian data type, or figure out the little-endian equivalent which you can do in HxD by pasting the number as big-endian then switch the mode to little-endian.
 
 For example, if you want to search for `65783` (hex `00 01 00 F7`), you'll actually have to search for `-150994688` (hex `F7 00 01 00` or `4143972608` if scanning for an unsigned integer).
+
+# Module Viewer
+You can dump the memory of a specific module. Opens `Tools > Module Explorer`, select a module on the left, and click "Dump Memory" in the top-right
