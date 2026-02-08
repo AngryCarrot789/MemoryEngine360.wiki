@@ -10,13 +10,15 @@ See [JRPC](#jrpc) for JRPC functions
 
 See [3d Math](#3d-math) for matrix4x4 and vector math
 
-> [!NOTE]
+> [!Warning]
 > Make sure to use `local` global variables. There seems to be an issue with either the lua compiler or runtime where writing to a global within closure functions can cause the script throw an error due to missing UpValues. 
 >
 > If you don't want to do this, then instead of doing `s_MyGlobal = variable`, do `_G["s_MyGlobal"] = variable`
 
 # Connection
-Scripts will use the engine's connection by default. However, like task sequences, each script can have its own dedicated connection. Click the 3rd button on the bottom-left of the screen to open the connection dialog, or right-click the tab and click `Connect to Console`.
+Scripts will use the engine's connection by default. However, like task sequences, each script can have its own dedicated connection. 
+
+Click the 3rd button on the bottom-left of the screen (green controller with a golden arrow) to open the connection dialog, or right-click the tab and click `Connect to Console`.
 
 # Engine Functions
 
@@ -55,20 +57,23 @@ setfrozen(freeze : boolean) -> boolean
 isfrozen() -> boolean
 ```
 
-- `sendnotification(icon : string, message : string?)`
-  
-  The [XNotifyLogo Types](#xnotifylogo-types) section contains a list of available logo types. The message is optional, and some icons do not use the message.
+```lua
+sendnotification(icon : string, message : string?)
 
-  ```lua
-  engine.sendnotification("GAMERTAG_SENT_YOU_A_MESSAGE", "CooLGamer")
-  ```
-- `drivelist() -> array[name]` (as in, returns an "array" table containing each drive name)
-  ```lua
-  local things = engine.drivelist()
-  for i, drive in pairs(things) do
-      print(drive)
-  end
-  ```
+# example
+engine.sendnotification("GAMERTAG_SENT_YOU_A_MESSAGE", "CooLGamer")
+```
+- The [XNotifyLogo Types](#xnotifylogo-types) section contains a list of available logo types. The message is optional, and some icons do not use the message.
+
+```lua
+drivelist() -> array[name] -- as in, returns an "array" table containing each drive name
+
+-- example
+local things = engine.drivelist()
+for i, drive in pairs(things) do
+    print(drive)
+end
+```
 
 ```lua
 -- Returns an "array" table of files and folders, where each value in the table is the **name** (relative to the given path). 
@@ -76,10 +81,16 @@ isfrozen() -> boolean
 -- The parameters `includeFiles` and `includeDirs` specify whether to include files and directories in the results. Setting both to false will yield no results. 
 getfiles(path : string, includeFiles : boolean, includeDirs : boolean) -> array[name]
 
+-- Deletes a file or a folder and all of its contents
 deleterecursive(path : string)
 launchfile(path : string)
+
+-- Moves a file to a new file path. Can of course be used to rename a file
 movefile(oldPath : string, newPath : string)
+
 mkdir(dirPath : string)
+
+-- Gets the file separator char for the connection's file system. May differ between consoles.
 pathseparator() -> string
 ```
 
@@ -97,6 +108,8 @@ And also, any network operation (i.e. reading or writing values, reading from fi
 # JRPC
 When JRPC2 is installed on your console, these functions allow you to make remote calls. Be really careful with what you do, of course. This is still a WIP, so testing and bug reports would be appreciated.
 
+See [Temperature Display](https://github.com/AngryCarrot789/MemoryEngine360/wiki/Mod-Tools#temperature-display) for an example of JRPC
+
 The functions are accessible via the `jrpc` global table.
 
 ## Function Arguments
@@ -106,7 +119,7 @@ These functions accept arguments in the forms of a "tuple" table, which is an ar
 
 Array values are strings with comma-separated values, e.g. an int array argument could be `{"int[]", "0,1,32,0x40"}`. 
 
-### Return value "`rcptype`"
+#### Return value "`rcptype`"
 This is used for function calls with return values. Supported values:
 - `byte`
 - `int`
