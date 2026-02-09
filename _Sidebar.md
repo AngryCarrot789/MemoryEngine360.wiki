@@ -1,7 +1,7 @@
 * [Home](Home)
   + [Connect to a console](Connecting-to-a-console)
-  + [Scanning Options](Scanning-options)
-  + [Scan results & Saved Address Table](Scan-Results-and-Saved-Address-Table)
+  + [Scanning for Values](Scanning-options)
+  + [Scan Results and Saved Addresses](Scan-Results-and-Saved-Address-Table)
   + [Remote Commands](Remote-Controls)
   + [Memory Dump](Memory-Dump)
   * Tools
