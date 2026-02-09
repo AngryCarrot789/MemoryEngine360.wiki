@@ -1,21 +1,19 @@
 This pages describes all of the options for scanning.
 
 # Data Type
-This specifies what type of data you're looking to search for:
-- Byte (aka Int8)
-- Int16 (aka `short`)
-- Int32 (aka `int`)
-- Int64 (aka `long`)
-- Float (single precision, 32 bit floating point number)
-- Double (double precision, 64 bit floating point number)
-- String
-- ByteArray (aka Pattern)
+This specifies what type of data you're searching for:
+- `Byte` (aka Int8)
+- `Int16` (aka `short`)
+- `Int32` (aka `int`)
+- `Int64` (aka `long`)
+- `Float` (single precision, 32 bit floating point number)
+- `Double` (double precision, 64 bit floating point number)
+- `String`
+- `ByteArray` (aka Pattern)
 
-For integer types, the search query(ies) can be optionally parsed as hexadecimal.
+You can toggle parsing integers as hexadecimal and unsigned using the check boxes in the `Integer` tab.
 
-The can also be unsigned by checking the "Unsigned" check box in the Integer tab.
-
-Strings can be decoded in a specific encoding (e.g. UTF16), however, most strings are probably ASCII which is why it's the default. You can also toggle Ignore Cases to completely ignore capitalization of characters.
+You can specify strings be decoded in a specific encoding (e.g. UTF16), however, most strings are probably ASCII which is why it's the default. You can also toggle Ignore Cases to completely ignore capitalization of characters.
 
 ByteArray is the byte/pattern scanning option (wildcard chars are completely optional!). You enter the bytes (in hexadecimal format) to search for, and for wildcards, just type a single question mark. Each byte/wildcard token is separated by a whitespace. For example: `04 C6 ? CA FE ? ? 02`
 
@@ -50,6 +48,9 @@ To solve this, you would make the expression `v == v && v <= 100 && v >= -100`.
 Not recommended. For example, for double-precision floats, `0.1 + 0.2 == 0.3` is actually false, whereas for single-precision floats, it is true. This is due to rounding issues. To get around this. you could do `abs((0.1 + 0.2) - 0.3) < TOLERANCE`. The tolerance could be, for example, `0.001`, or anything you want. For "roughly" equal, use a number closer to 1.0. For very nearly equal, use a much smaller number. This might not work well for huge numbers (e.g. beyond 100,000).
 
 This works because `abs()` converts negative numbers into positive. So if the result is smaller than the tolerance, they can be classed as "close enough".
+
+> [!Note]
+> In the dev/debug builds, you can use `equals(a, b, TOLERANCE)` where TOLERANCE is an optional parameter for how close they must be to be equal. For example, `equals(0.2512, 0.2513, 0.001)` will yield true because the effective code is `abs(0.2512 - 0.2513) < 0.001`, which equates to `0.0001 < 0.001`, which is true.
 
 ## Conditional Operators
 Conditional AND (`&&`) and OR (`||`) operators are slightly different from Bitwise AND (`&`) and OR (`|`) in that they convert the value into a boolean first.
