@@ -22,7 +22,11 @@ Click the 3rd button on the bottom-left of the screen (green controller with a g
 
 # Engine Functions
 
-The `engine` table contains the functions for network operations. The list of available methods:
+The `engine` table contains the functions for network operations.
+
+- Functions that take an address must be either a number or a string. For strings, prefix with `"0x"` to parse as hexadecimal. Otherwise, you can prefix any number with `0x` to make it hex.
+- Functions that take a number-based data type (e.g. `readnumber`) must be one of: `"byte"`, `"short"`, `"int"`, `"long"`, `"float"` or `"double"`.
+- All of these functions will produce an error if not connected to a console.
 
 ```lua
 readnumber(address : string|number, type : string) -> number
@@ -60,13 +64,14 @@ isfrozen() -> boolean
 ```lua
 sendnotification(icon : string, message : string?)
 
-# example
+-- example
 engine.sendnotification("GAMERTAG_SENT_YOU_A_MESSAGE", "CooLGamer")
 ```
 - The [XNotifyLogo Types](#xnotifylogo-types) section contains a list of available logo types. The message is optional, and some icons do not use the message.
 
 ```lua
-drivelist() -> array[name] -- as in, returns an "array" table containing each drive name
+-- Returns an "array" table containing the name of each drive
+drivelist() -> table
 
 -- example
 local things = engine.drivelist()
@@ -79,26 +84,23 @@ end
 -- Returns an "array" table of files and folders, where each value in the table is the **name** (relative to the given path). 
 -- Directories end with the path separator char (which is `\` on xbox). You can use `engine.pathseparator()` to find out what it is. 
 -- The parameters `includeFiles` and `includeDirs` specify whether to include files and directories in the results. Setting both to false will yield no results. 
-getfiles(path : string, includeFiles : boolean, includeDirs : boolean) -> array[name]
+getfiles(path : string, includeFiles : boolean, includeDirs : boolean) -> table
 
 -- Deletes a file or a folder and all of its contents
 deleterecursive(path : string)
+
+-- Runs a file, such as an .xex on xbox. Note that running non-executables or executables not designed to be run directly (such as DashLaunch plugins) may freeze or completely crash the console and power it off.
 launchfile(path : string)
 
 -- Moves a file to a new file path. Can of course be used to rename a file
 movefile(oldPath : string, newPath : string)
 
+-- Creates a directory with the given path. Does not create parent directories if they don't exist.
 mkdir(dirPath : string)
 
 -- Gets the file separator char for the connection's file system. May differ between consoles.
 pathseparator() -> string
 ```
-
-Functions that take an address must be either a number or a string. For strings, prefix with `"0x"` to parse as hexadecimal.
-
-Functions that take a number-based data type must be one of `byte`, `short`, `int`, `long`, `float` or `double`.
-
-All of these functions will produce an error if not connected to a console.
 
 # Coroutines
 These are not currently enabled, because LuaCSharp (the library used for lua scripting) does not appear to use native threads for each coroutine, but instead switches between them. And having tested them, there seems to be a bug with them never stopping, so they are disabled for now.
