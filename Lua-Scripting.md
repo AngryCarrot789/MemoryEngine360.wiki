@@ -211,11 +211,20 @@ debugger.incr_suspend(threadId : number|string)
 debugger.decr_suspend(threadId : number|string)
 
 debugger.find_functions(addresses... : number|string) -> table
-    Returns a table of tables, where each sub tables contains the keys:
-      - "module" : string
-      - "address" : number
-      - "size" : number
-      - "unwind_info" : number (but this may be changed in the future)
+--    Returns a table of tables, where each sub tables contains the keys:
+--      - "module" : string
+--      - "address" : number
+--      - "size" : number
+--      - "unwind_info" : number (but this may be changed in the future)
+
+-- This function is only available in dev/debug builds of MemoryEngine 360 until next release
+debugger.get_module_for_addr(address : number|string) -> table
+--    Returns either nil or a table containing the module info.
+--      - "name" : string
+--      - "base" : number
+--      - "size" : number
+--      - "original_size" : number (.xex size, I think)
+--      - "entry_point" : number (sometimes 0, e.g. for the xbox kernel module)
 ```
 
 # XNotifyLogo Types
