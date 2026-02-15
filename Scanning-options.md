@@ -126,6 +126,12 @@ This panel contains the Start/Length fields, as well as alignment, DEBUG PAUSE a
 
 > Note, if the console is already frozen when DEBUG PAUSE is enabled, it will become unfrozen after the scan finishes. Disable DEBUG PAUSE to stop this
 
+For Xbox 360, you're basically reading memory as if you're the kernel. A typical good Start value is 82000000, which is usually the base address of modules of games.
+
+However, on PS3, addresses relative to the game process, so you may want to start somewhere around 0x00100000, which will likely be well into or even past the game code and into the heap area.
+
+For Black Ops 1 Split Screen, the secondary weapon's reserve ammo address is at `8303A988` whereas on PS3 it's `0x01395448`
+
 # First Scan, Next Scan, Reset
 First scan processes the entire scan range (or all memory sections intersecting it, if Scan Memory Pages is ticked) and searches for values that match your search query(ies).
 
