@@ -15,7 +15,7 @@ To use for an xbox 360, you will need XBDM (Xbox Debug Monitor) installed as a p
 
 In the app, press `CTLR + O` (or click `File` > `Connect to console...`). Select **Xbox 360 (XBDM)**, which is the recommended default connection for XB360, and click `Connect`. 
 
-![image](https://github.com/user-attachments/assets/3c8240b1-47e8-4df0-8f7f-05b1b59c11aa)
+![image](https://github.com/user-attachments/assets/8db910c7-3762-4311-be0f-805580913901)
 
 From there, enter a value in the search query, select your Data Type and click First Scan. There's still lots of options to configure if you need more advanced scans.
 
