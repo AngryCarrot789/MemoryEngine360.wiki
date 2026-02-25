@@ -74,7 +74,7 @@ Not recommended. For example, for double-precision floats, `0.1 + 0.2 == 0.3` is
 This works because `abs()` converts negative numbers into positive. So if the result is smaller than the tolerance, they can be classed as "close enough".
 
 > [!Note]
-> In the dev/debug builds, you can use `equals(a, b, TOLERANCE)` where TOLERANCE is an optional parameter for how close they must be to be equal. For example, `equals(0.2512, 0.2513, 0.001)` will yield true because the effective code is `abs(0.2512 - 0.2513) < 0.001`, which equates to `0.0001 < 0.001`, which is true.
+> You can use `equals(a, b, TOLERANCE)` where TOLERANCE is an optional parameter for how close they must be to be equal. For example, `equals(0.2512, 0.2513, 0.001)` will yield true because the effective code is `abs(0.2512 - 0.2513) < 0.001`, which equates to `0.0001 < 0.001`, which is true.
 
 ## Conditional Operators
 Conditional AND (`&&`) and OR (`||`) operators are slightly different from Bitwise AND (`&`) and OR (`|`) in that they convert the value into a boolean first.
