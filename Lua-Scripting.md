@@ -179,8 +179,6 @@ jrpc.callin_vm_sys(returnType : rcptype, module : string, ordinal : number|strin
 For more info on `rpctype`, see [RPCType](#return-value-rcptype)
 
 # Debug functions
-> [!NOTE]
-> These are currently only available in the debug build of MemoryEngine360. 
 
 > [!IMPORTANT]
 > Breakpoints do not work on my Falcon, so perhaps they only work on actual devkit consoles or require additional software.
