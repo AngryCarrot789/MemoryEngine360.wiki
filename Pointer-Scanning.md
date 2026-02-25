@@ -10,9 +10,6 @@ First make sure you're connected to the console via the xbdm connection.
 
 The easiest way to memory dump the game is to open the `Module Explorer` (in the `Tools` menu), select the game on the left (usually called **default.xex**), then click the `Dump Memory` button on the top-right side. You'll see in the engine window's status bar it'll show the progress of the dump.
 
-> [!Note]
-> This button is not in the latest release, you'll need to compile from sources
-
 Alternatively you can go to `File > Memory Dump`, and specify the module's `Base Address` and `Module Size`.
 
 Note down the `Base Address` field of the game, which is in the **Addressing and sizes** panel. For example, I'm testing this using black ops 1, so this value is `82000000`.
