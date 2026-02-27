@@ -1,6 +1,8 @@
 Mod tools are similar to scripts except they can create GUIs. Accessible via the Mod Tools sub menu in the Tools menu. Loaded mod tools show in the submenu, and any opened files are reloaded on startup and appear in that submenu.
 
-Mod tools support all the functions that scripts support (e.g. `engine.readnumber()` and `jrpc.callvoidat()`)
+Mod tools support all the functions that scripts support (e.g. `engine.readnumber()` and `jrpc.callvoidat()`).
+
+See [Examples](#examples) for some examples
 
 ## Functions
 
