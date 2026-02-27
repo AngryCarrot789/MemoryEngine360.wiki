@@ -11,7 +11,7 @@ Click `File > Connect to console...` or press `CTRL+O`. It will open up a dialog
 - XDevkit uses COM objects, implemented by `xbdm.dll` which you get when you install Xbox 360 neighbourhood. This connection is only really here as a point of concept; the XBDM connection can do almost everything this one can, since XDevkit uses XBDM behind the scenes anyway
 
 > [!CAUTION]
-> Do not use CCAPI on HEN! It will brick your console.
+> Do not use CCAPI on HEN! It will brick your console. You must be using CFW to use CCAPI
 
 - PS3 CCAPI uses the CCAPI library to read/write memory values. You must download `CCAPI.dll` manually and place it in the same folder as `MemoryEngine360.exe` (when you try to connect it will open a link to **enstoneworld.com** to download the latest supported version, and then prompt you to specify the location of the .rar file. It will then be automatically unzipped and `CCAPI.dll` will be placed in the same folder as `MemoryEngine360.exe`)
 
