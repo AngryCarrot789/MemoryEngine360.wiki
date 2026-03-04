@@ -70,6 +70,14 @@ engine.sendnotification("GAMERTAG_SENT_YOU_A_MESSAGE", "CooLGamer")
 - The [XNotifyLogo Types](#xnotifylogo-types) section contains a list of available logo types. The message is optional, and some icons do not use the message.
 
 ```lua
+-- Sets the on/off state for each player LED on slim consoles.
+setleds(p1 : boolean, p2 : boolean, p3 : boolean, p4 : boolean)
+
+-- example: set all 4 player LEDS on
+setleds(true, true, true, true)
+```
+
+```lua
 -- Returns an "array" table containing the name of each drive
 drivelist() -> table
 
