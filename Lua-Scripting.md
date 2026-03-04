@@ -74,7 +74,7 @@ engine.sendnotification("GAMERTAG_SENT_YOU_A_MESSAGE", "CooLGamer")
 setleds(p1 : boolean, p2 : boolean, p3 : boolean, p4 : boolean)
 
 -- example: set all 4 player LEDS on
-setleds(true, true, true, true)
+engine.setleds(true, true, true, true)
 ```
 
 ```lua
