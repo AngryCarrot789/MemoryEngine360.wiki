@@ -21,6 +21,7 @@
   + [Busy Tokens](Busy-Tokens)
   + [Models, ViewStates, MVP & Binding](Models-ViewStates-MVP-Binding)
   + [Plugins](Plugins)
+  + [Engine Events (for Plugins)](Engine-Events-For-Plugins)
   + [Config Pages](Configuration-Pages)
   + [Brushes and Icons](Brushes-And-Icons)
   + [Data Manager, Context Data and Data Keys](Data-Manager-and-Control-Context-Data)
