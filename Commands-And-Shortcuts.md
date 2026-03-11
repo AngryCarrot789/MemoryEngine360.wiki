@@ -64,15 +64,15 @@ public class RenameSequenceCommand : Command {
 ```
 
 # Shortcut System
-The shortcut system is used to execute commands via the `CommandManager` when shortcuts are pressed (key and/or mouse shortcuts).
+The shortcut/keymap system is used to execute commands via the `CommandManager` when shortcuts are pressed (key and/or mouse shortcuts).
 
-There is a singleton `ShortcutManager` instance. Each window whose `UIInputManager.FocusPath` attached property value is set will have a `ShortcutProcessor` (which is created by the manager) and that handles the input for that specific window. The manager stores a root `ShortcutGroup`, forming a hierarchy of groups and shortcuts.
+There is a singleton `KeyMapManager` instance. Each window whose `UIInputManager.FocusPath` attached property value is set will have a `KeyMapInputProcessor` (which is created by the manager) and that handles the input for that specific window. The manager stores a root `KeyMapGroupEntry`, forming a hierarchy of groups and shortcuts.
 
 ## Classes and properties
-The class `ShortcutGroup` is a group of shortcuts and `GroupedShortcut` is a shortcut within a group, it is named this way to differentiate from `IShortcut`. They all have their own identifier `Name`, unique relative to their parent, which forms a `FullPath` for each object in the tree. This is exactly like a file system; the forward slash (`/`) character is the group separator.
+The class `KeyMapGroupEntry` is a group of other groups and shortcuts. They all have their own identifier `Name`, unique relative to their parent, which forms a `FullPath` for each object in the tree. This is exactly like a file system; the forward slash (`/`) character is the group separator.
 
 ## Making them work with the UI
-Parts of the UI would have their `UIInputManager.FocusPath` value set to the full path of ideally a ShortcutGroup that is specific to that part of the UI. 
+Parts of the UI would have their `UIInputManager.FocusPath` value set to the full path of ideally a `KeyMapGroupEntry` that is specific to that part of the UI. 
 
 For example, MemoryEngine360's Address Table's FocusPath is set to `"MemEngineWindow/SavedAddressList"`, which means only shortcuts in that group can be applied. Any shortcut outside that group are not checked (unless they are marked as global shortcuts).
 
