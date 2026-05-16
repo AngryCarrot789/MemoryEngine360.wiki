@@ -19,6 +19,9 @@ In the app, press `CTLR + O` (or click `File` > `Connect to console...`). Select
 
 From there, enter a value in the search query, select your Data Type and click First Scan. There's still lots of options to configure if you need more advanced scans.
 
+# Freezing memory
+You can find more info in [this page](https://github.com/AngryCarrot789/MemoryEngine360/wiki/Sequencer-and-Memory-Freezing#freezing-memory)
+
 # Configure scanning options
 ![](https://github.com/user-attachments/assets/138231fe-d38f-4aab-9d23-a617fa73c380)
 
