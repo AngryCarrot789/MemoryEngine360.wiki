@@ -52,7 +52,6 @@ pump.try_run_messages()
 ```
 
 ### Timers
-> These are not in release builds yet.
 ```lua
 -- Creates a timer that invokes the callback function at the specified interval (in seconds). The interval is also the delay for invoking the callback for the first time (aka due time)
 gui.create_timer(interval : number, callback : function) -> TimerObject
